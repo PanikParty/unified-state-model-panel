@@ -18,6 +18,7 @@ unblocks the most." Status as of 2026-11-21.
 | 11 | Re-run K-screen, member-level spreads, 2+ quarters post cost-rise | Same as item 4, longer window | Same `gloom.sh` path, more calls | Scales with item 4's spend | Medium | **Duncan**, after item 4 |
 | 12 | Build synchronous physical-premium series for F6 | Fix-time spot + FX rate, gold/silver | Not found this session — likely needs LBMA fix data (may be free headline, paid historical depth) | TBD | Medium | Unassigned — flag for next session |
 | 13 | Score stock response for gold/silver (§2.5) | — | Not started | — | Low-Medium | Unassigned |
+| 14 | Instrument the dollar-funding channel (swap lines, funding spreads, EM spread proxies, broad dollar) | FRED dollar-funding set + Yahoo FX/EMB | **Done (2026-12-09, Gurney)**: `scripts/dollar_funding_monitor.py` live, 10 instruments, first snapshot recorded — `docs/dollar-funding-channel.md`. Cross-currency basis paywalled (BOJ dollar-ops page = manual proxy) | Free | Low (done) | **Gurney** |
 
 ## What's genuinely blocked on Alex, not on agent effort
 
