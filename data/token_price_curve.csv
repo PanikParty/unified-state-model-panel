@@ -1,0 +1,10 @@
+date,group,model,blended_usd_per_mtok
+2026-12-08,frontier,anthropic/claude-opus-5.5,8.0000
+2026-12-08,frontier,anthropic/claude-sonnet-5.5,4.0000
+2026-12-08,frontier,openai/gpt-5.5-pro,67.5000
+2026-12-08,frontier,__BASKET_AVG__,26.5000
+2026-12-08,open_weight,deepseek/deepseek-v4-pro,1.0442
+2026-12-08,open_weight,qwen/qwen3.8-max-prime,6.0000
+2026-12-08,open_weight,moonshotai/kimi-k3.1-pro,2.2147
+2026-12-08,open_weight,z-ai/glm-5.4,2.1500
+2026-12-08,open_weight,__BASKET_AVG__,2.8522
