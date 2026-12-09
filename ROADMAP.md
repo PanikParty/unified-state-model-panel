@@ -19,6 +19,7 @@ unblocks the most." Status as of 2026-11-21.
 | 12 | Build synchronous physical-premium series for F6 | Fix-time spot + FX rate, gold/silver | Not found this session — likely needs LBMA fix data (may be free headline, paid historical depth) | TBD | Medium | Unassigned — flag for next session |
 | 13 | Score stock response for gold/silver (§2.5) | — | Not started | — | Low-Medium | Unassigned |
 | 14 | Instrument the dollar-funding channel (swap lines, funding spreads, EM spread proxies, broad dollar) | FRED dollar-funding set + Yahoo FX/EMB | **Done (2026-12-09, Gurney)**: `scripts/dollar_funding_monitor.py` live, 10 instruments, first snapshot recorded — `docs/dollar-funding-channel.md`. Cross-currency basis paywalled (BOJ dollar-ops page = manual proxy) | Free | Low (done) | **Gurney** |
+| 15 | Commodity-layer price curve vs the debt stack (race-to-the-bottom feed) | Token prices (weekly), debt schedule | **Done (2026-12-09, Gurney)**: `scripts/commodity_price_monitor.py` + weekly cron (alert on ≥5% WoW basket moves) — `docs/commodity-layer-race.md`, `data/token_price_curve.csv`. First read: open-weight basket at ~11% of frontier. Gaps: Google frontier absent from OpenRouter; Mercatus GPU page client-rendered; no volume weights | Free | Low (done) | **Gurney** |
 
 ## What's genuinely blocked on Alex, not on agent effort
 
