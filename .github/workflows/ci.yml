@@ -1,0 +1,19 @@
+name: governance-gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate episodes.json (schema, tagging discipline)
+        run: python3 scripts/validate_episodes.py
+      - name: Check pre-registered constants (no silent in-place edits)
+        run: python3 scripts/check_preregistration.py
