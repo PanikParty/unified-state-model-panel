@@ -1,0 +1,87 @@
+# Event clock — pace measurement for the AI-complex sequence
+
+**Built 2026-12-09.** Twice daily, 08:30 and 20:30 PT. Silence is the default
+output; anything printed is a registered threshold that fired.
+
+## Why this exists and what it is not
+
+The board has four monitors that describe *levels* (credit spreads, dollar
+funding, correlation, token prices). None of them measures **pace** — how fast
+consecutive adverse events are arriving. On 2026-12-09 the sequence was measured
+by hand: 5 events in the 126 days to 11/18, then 9 events in the 21 days after,
+a mean interval compression from 25 days to 2.9 days. That result is the reason
+this script exists: it should be recomputed automatically, not remembered.
+
+It is **not** a news scraper. Deciding whether two reports describe one event or
+two is a judgement call, and a naive scraper would manufacture the acceleration
+it claims to measure. The counter reads a curated ledger; the script's job is
+arithmetic and threshold evaluation.
+
+## Registered thresholds
+
+Fixed in `data/event_clock_thresholds.json` **before the first automated run**.
+
+| Trigger | Line | Rationale |
+|---|---|---|
+| Event clustering | ≥3 independent negative events in trailing 14d | The observed December rate is 6 |
+| Pause (falsifier) | ≥14d with no new event class | Breaks the compression claim; must be reported, not hidden |
+| HY OAS | ≥4.00% | Card D5 line |
+| Correlation cluster | <0.50 | G7 / D8 end-phase line |
+| Cluster stress (reported) | ≥0.65 | Beginning-phase signature |
+| Swap lines | ≥$1.0bn | The crisis valve engaging (current: $118M noise floor) |
+| Broad dollar | ≥126.0 | Card D12 target |
+| 10y breakeven | ≥2.25% | Card D7 |
+| CoreWeave CDS (manual) | ≥1,400bp | Access-impairment escalation |
+| Oracle CDS (manual) | <250bp | Short-thesis exit rule |
+
+Changing any value requires an amendment below with a date and reason.
+
+## Ledger discipline
+
+`data/event_ledger.csv` columns: `date, class, valence, headline, primary_url,
+dedupe_key, independent, added_by`.
+
+- **Primary source only.** A YouTube video citing a Reuters story is not a new
+  event; it is a re-report of an existing one. This rule is what makes event
+  counts commensurable between differently-built lists.
+- **`independent: false`** for anything that is a restatement, a follow-up
+  report on the same underlying fact, or a derivative analysis.
+- **Classes** follow `event_calendar.yaml`: Capital, Demand, Administrative,
+  Resource.
+- **Valence** is what the counter filters on; only `negative` counts.
+
+## Liveness
+
+A silent monitor and a dead monitor are indistinguishable, so every run writes:
+
+- `data/event_clock_heartbeat.json` — last_run, status, alerts, all metrics, errors.
+- `data/event_clock_runs.csv` — one row per run, permanently.
+
+If the previous heartbeat is older than **1.5× the cadence (18h)**, the next run
+prints `MISSED-RUN` with the gap in hours. A gap is therefore reported on the
+next successful run rather than passing silently.
+
+A fetch failure is recorded in `errors` and printed under the alert block — it
+never silently drops a row. (FRED's edge rejects browser user-agents from this
+host; the script uses plain curl, the same finding Gurney recorded on the
+dollar-funding monitor.)
+
+## Known open issue — the correlation cluster has two definitions
+
+At build time the clock computed **0.5086** for the 20-day average pairwise
+correlation across gold/silver/BTC/NASDAQ. Gurney reported **0.460** for "the
+cluster," which he described as including QQQ and different pairs.
+
+Both are honest; they are not the same instrument. This matters because G7
+("cluster breaks below 0.50") resolves on this number, and 0.5086 vs 0.460 is
+the difference between "not crossed" and "crossed."
+
+**Registered method, pending amendment:** the instrument set is
+gold + silver + BTC + NASDAQ Composite (`^IXIC`), 20 sessions, equal-weighted
+average of the six pairwise correlations of daily returns. Any other
+construction is a *variant* and must be labelled as such when quoted against
+G7. This should be amended explicitly before 2027-05-26, not argued after.
+
+## Amendments
+
+*(none yet)*

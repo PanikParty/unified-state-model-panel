@@ -1,0 +1,3 @@
+# operational state — regenerated every run, not a filing
+data/event_clock_runs.csv
+data/event_clock_heartbeat.json
