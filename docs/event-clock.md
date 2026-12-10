@@ -85,3 +85,26 @@ G7. This should be amended explicitly before 2027-05-26, not argued after.
 ## Amendments
 
 *(none yet)*
+
+---
+
+## Amendment A1 — 2026-12-09 (found by the first live fire, not by review)
+
+The verification run of the cron job failed to fetch the correlation series
+(`_ssl.c:1064 handshake timed out`) and **printed only the event-clustering
+alert**. The cluster threshold was never evaluated, and the run looked clean.
+
+That is the exact failure this document claimed to have designed out. Two
+defects, both fixed:
+
+1. **No retries on the Yahoo fetch.** One transient handshake timeout silently
+   dropped a registered instrument. Now three attempts with 2s/4s backoff.
+2. **A blind run printed nothing.** `errors` were only emitted alongside an
+   alert, so a fetch failure with no alert produced an empty message — identical
+   to a genuinely quiet tick. Now any failed registered instrument emits
+   `INSTRUMENT BLIND: <names> — registered threshold(s) NOT evaluated this tick`
+   at the top of the alert block, and is recorded in a `blind` field in the
+   heartbeat.
+
+**Rule established:** a monitor may be silent only when it actually looked. Not
+looking is a reportable event, not an absence of one.

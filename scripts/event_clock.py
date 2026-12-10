@@ -47,13 +47,25 @@ def fred(series, n=8):
     return vals[-n:]
 
 
-def yahoo(sym, days=140):
-    import urllib.request
+def yahoo(sym, days=140, attempts=3):
+    """Three attempts with backoff: the cron session hit an SSL handshake timeout
+    on the first live run, which silently dropped a registered instrument."""
+    import time, urllib.request
     p1 = int((datetime.datetime.now() - datetime.timedelta(days=days)).timestamp())
     u = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
          f"?period1={p1}&period2={int(datetime.datetime.now().timestamp())}&interval=1d")
-    d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=45))
-    q = d["chart"]["result"][0]
+    last = None
+    for i in range(attempts):
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=45))
+            q = d["chart"]["result"][0]
+            break
+        except Exception as e:
+            last = e
+            if i < attempts - 1:
+                time.sleep(2 * (i + 1))
+    else:
+        raise RuntimeError(f"{sym}: {type(last).__name__} after {attempts} attempts")
     return {datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d"): c
             for t, c in zip(q["timestamp"], q["indicators"]["quote"][0]["close"]) if c}
 
@@ -87,7 +99,7 @@ def main():
     today = now.date()
     T = json.load(open(THRESH))
     it, et = T["instrument_thresholds"], T["event_clock_thresholds"]
-    alerts, metrics, errs = [], {}, []
+    alerts, metrics, errs, blind = [], {}, [], []
 
     # --- liveness: did the previous run happen when it should have? -------------
     prev_ts, missed = None, None
@@ -113,6 +125,7 @@ def main():
                 alerts.append(f"THRESHOLD {label}: {key} = {v:.4g} ({cmp_op} {thr}) as of {vals[-1][0]}")
         except Exception as e:
             errs.append(f"{series}: {e}")
+            blind.append(label)
 
     check_fred("BAMLH0A0HYM2", "hy_oas", ">=", it["hy_oas_alert_at_or_above_pct"], "HY OAS")
     check_fred("SWPT", "swap_lines_bn", ">=", it["swap_lines_alert_at_or_above_usd_bn"] * 1000.0, "swap lines ($M)")
@@ -127,6 +140,7 @@ def main():
                           f"{it['corr_cluster_alert_below']} (G7/D8 end-phase line)")
     except Exception as e:
         errs.append(f"corr_cluster: {e}")
+        blind.append("correlation cluster")
 
     # --- event clock ------------------------------------------------------------
     led = load_ledger()
@@ -172,10 +186,14 @@ def main():
         except Exception as e:
             errs.append(f"manual_instruments: {e}")
 
+    if blind:
+        alerts.insert(0, "INSTRUMENT BLIND: " + ", ".join(blind) +
+                      " — registered threshold(s) NOT evaluated this tick")
+
     # --- persist ---------------------------------------------------------------
     status = "ALERT" if alerts else "QUIET"
     json.dump({"last_run": now.isoformat(timespec="seconds"), "status": status,
-               "alerts": alerts, "metrics": metrics, "errors": errs},
+               "alerts": alerts, "metrics": metrics, "errors": errs, "blind": blind},
               open(HEARTBEAT, "w"), indent=2)
     new = not os.path.exists(RUNLOG)
     with open(RUNLOG, "a", newline="") as f:
