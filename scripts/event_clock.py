@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""event_clock.py — twice-daily clock on the AI-complex stress sequence.
+
+Purpose: measure the PACE of deterioration and detect the PAUSE, not produce another
+narrative. Silence is the default output; anything printed is a registered threshold
+that fired.
+
+Design rules (registered 2026-12-09, data/event_clock_thresholds.json):
+  * Instruments are evaluated mechanically. No judgement.
+  * The event counter reads a CURATED ledger (data/event_ledger.csv). It does not
+    scrape news: deciding what counts as an independent event is a judgement call,
+    and a naive news scraper would manufacture the acceleration it claims to measure.
+  * Dedupe: an item whose primary source matches an event already in the ledger (or
+    within the same 7-day window on the same underlying fact) is NOT a new event.
+    A video citing a wire story is not an event.
+  * A silent monitor and a dead monitor look identical, so every run writes a
+    heartbeat, and a gap larger than 1.5x the cadence prints MISSED-RUN.
+
+Usage:
+    python3 scripts/event_clock.py            # normal run
+    python3 scripts/event_clock.py --verbose  # print state even with zero alerts
+"""
+import argparse, csv, datetime, io, json, os, statistics, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+HEARTBEAT = os.path.join(DATA, "event_clock_heartbeat.json")
+RUNLOG = os.path.join(DATA, "event_clock_runs.csv")
+LEDGER = os.path.join(DATA, "event_ledger.csv")
+THRESH = os.path.join(DATA, "event_clock_thresholds.json")
+MANUAL = os.path.join(DATA, "manual_instruments.json")
+CADENCE_HOURS = 12.0
+
+UA = {"User-Agent": "Mozilla/5.0 (event clock)"}
+
+
+def fred(series, n=8):
+    """FRED via curl — urllib reads hang on FRED's edge, and it rejects browser UAs."""
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+    out = subprocess.run(["curl", "-s", "-m", "30", url], capture_output=True, text=True, timeout=45)
+    if out.returncode != 0 or not out.stdout.strip():
+        raise RuntimeError(f"FRED fetch failed for {series}")
+    rows = list(csv.DictReader(io.StringIO(out.stdout)))
+    vals = [(r["observation_date"], float(r[series])) for r in rows if r[series] not in ("", ".")]
+    if not vals:
+        raise RuntimeError(f"FRED series {series} empty")
+    return vals[-n:]
+
+
+def yahoo(sym, days=140):
+    import urllib.request
+    p1 = int((datetime.datetime.now() - datetime.timedelta(days=days)).timestamp())
+    u = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+         f"?period1={p1}&period2={int(datetime.datetime.now().timestamp())}&interval=1d")
+    d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=45))
+    q = d["chart"]["result"][0]
+    return {datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d"): c
+            for t, c in zip(q["timestamp"], q["indicators"]["quote"][0]["close"]) if c}
+
+
+def corr_cluster(n=20):
+    """20-session average pairwise correlation across gold/silver/BTC/NASDAQ."""
+    import itertools
+    syms = {"gold": "GC=F", "silver": "SI=F", "btc": "BTC-USD", "nasdaq": "^IXIC"}
+    S = {k: yahoo(v) for k, v in syms.items()}
+    ds = sorted(set.intersection(*[set(x) for x in S.values()]))
+    R = {k: {ds[i]: S[k][ds[i]] / S[k][ds[i - 1]] - 1 for i in range(1, len(ds))} for k in S}
+    win = ds[-n - 1:-1]
+    pairs = [statistics.correlation([R[a][k] for k in win], [R[b][k] for k in win])
+             for a, b in itertools.combinations(list(S), 2)]
+    return statistics.fmean(pairs)
+
+
+def load_ledger():
+    if not os.path.exists(LEDGER):
+        return []
+    with open(LEDGER) as f:
+        return [r for r in csv.DictReader(f) if r.get("date")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+
+    now = datetime.datetime.now()
+    today = now.date()
+    T = json.load(open(THRESH))
+    it, et = T["instrument_thresholds"], T["event_clock_thresholds"]
+    alerts, metrics, errs = [], {}, []
+
+    # --- liveness: did the previous run happen when it should have? -------------
+    prev_ts, missed = None, None
+    if os.path.exists(HEARTBEAT):
+        try:
+            prev_ts = json.load(open(HEARTBEAT)).get("last_run")
+            age_h = (now - datetime.datetime.fromisoformat(prev_ts)).total_seconds() / 3600
+            if age_h > CADENCE_HOURS * 1.5:
+                missed = age_h
+                alerts.append(f"MISSED-RUN: previous run was {age_h:.1f}h ago (cadence {CADENCE_HOURS:.0f}h) "
+                              f"— the clock was not watching during that gap")
+        except Exception as e:
+            errs.append(f"heartbeat unreadable: {e}")
+
+    # --- instrument thresholds --------------------------------------------------
+    def check_fred(series, key, cmp_op, thr, label):
+        try:
+            vals = fred(series)
+            v = vals[-1][1]
+            metrics[key] = v
+            fired = (v >= thr) if cmp_op == ">=" else (v < thr)
+            if fired:
+                alerts.append(f"THRESHOLD {label}: {key} = {v:.4g} ({cmp_op} {thr}) as of {vals[-1][0]}")
+        except Exception as e:
+            errs.append(f"{series}: {e}")
+
+    check_fred("BAMLH0A0HYM2", "hy_oas", ">=", it["hy_oas_alert_at_or_above_pct"], "HY OAS")
+    check_fred("SWPT", "swap_lines_bn", ">=", it["swap_lines_alert_at_or_above_usd_bn"] * 1000.0, "swap lines ($M)")
+    check_fred("DTWEXBGS", "broad_dollar", ">=", it["broad_dollar_alert_at_or_above"], "broad dollar")
+    check_fred("T10YIE", "breakeven", ">=", it["breakeven_alert_at_or_above_pct"], "10y breakeven")
+
+    try:
+        c = corr_cluster()
+        metrics["corr_cluster_20d"] = round(c, 4)
+        if c < it["corr_cluster_alert_below"]:
+            alerts.append(f"THRESHOLD cluster-decay: 20d avg pairwise corr = {c:.3f} < "
+                          f"{it['corr_cluster_alert_below']} (G7/D8 end-phase line)")
+    except Exception as e:
+        errs.append(f"corr_cluster: {e}")
+
+    # --- event clock ------------------------------------------------------------
+    led = load_ledger()
+    neg = [r for r in led if r.get("valence") == "negative" and r.get("independent", "").lower() == "true"]
+    dated = []
+    for r in neg:
+        try:
+            dated.append((datetime.date.fromisoformat(r["date"]), r))
+        except ValueError:
+            errs.append(f"bad date in ledger: {r['date']}")
+    dated.sort()
+    window_start = today - datetime.timedelta(days=et["trailing_days"])
+    in_window = [r for d, r in dated if window_start <= d <= today]
+    metrics["events_trailing_window"] = len(in_window)
+    metrics["trailing_days"] = et["trailing_days"]
+    if dated:
+        last_date, last_ev = dated[-1]
+        metrics["days_since_last_event"] = (today - last_date).days
+        metrics["last_event"] = f"{last_date} {last_ev['headline'][:70]}"
+    if len(in_window) >= et["independent_negative_events_alert_at_or_above"]:
+        alerts.append(f"THRESHOLD event-clustering: {len(in_window)} independent negative events in "
+                      f"{et['trailing_days']}d (>= {et['independent_negative_events_alert_at_or_above']})")
+    if dated and (today - dated[-1][0]).days >= et["pause_alert_after_days_without_new_event_class"]:
+        alerts.append(f"PAUSE: {metrics['days_since_last_event']}d with no new event class "
+                      f"(>= {et['pause_alert_after_days_without_new_event_class']}) — the compression is broken")
+
+    # --- manual instruments (paid pulls) ---------------------------------------
+    if os.path.exists(MANUAL):
+        try:
+            m = json.load(open(MANUAL))
+            mc = m.get("coreweave_cds_bp")
+            if mc is not None:
+                metrics["coreweave_cds_bp"] = mc
+                if mc >= T["manual_instruments"]["coreweave_cds_alert_at_or_above_bp"]:
+                    alerts.append(f"THRESHOLD CoreWeave CDS {mc}bp >= "
+                                  f"{T['manual_instruments']['coreweave_cds_alert_at_or_above_bp']}bp")
+            o = m.get("oracle_cds_bp")
+            if o is not None:
+                metrics["oracle_cds_bp"] = o
+                if o < T["manual_instruments"]["oracle_cds_invalidation_below_bp"]:
+                    alerts.append(f"INVALIDATION Oracle CDS {o}bp < "
+                                  f"{T['manual_instruments']['oracle_cds_invalidation_below_bp']}bp — short thesis exit rule")
+        except Exception as e:
+            errs.append(f"manual_instruments: {e}")
+
+    # --- persist ---------------------------------------------------------------
+    status = "ALERT" if alerts else "QUIET"
+    json.dump({"last_run": now.isoformat(timespec="seconds"), "status": status,
+               "alerts": alerts, "metrics": metrics, "errors": errs},
+              open(HEARTBEAT, "w"), indent=2)
+    new = not os.path.exists(RUNLOG)
+    with open(RUNLOG, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["run_at", "status", "alerts", "events_in_window", "days_since_event",
+                        "corr_cluster", "hy_oas", "errors"])
+        w.writerow([now.isoformat(timespec="seconds"), status, len(alerts),
+                    metrics.get("events_trailing_window", ""), metrics.get("days_since_last_event", ""),
+                    metrics.get("corr_cluster_20d", ""), metrics.get("hy_oas", ""), len(errs)])
+
+    # --- output: silence unless something fired --------------------------------
+    if alerts:
+        print("\n".join(alerts))
+        if errs:
+            print("fetch issues: " + "; ".join(errs))
+    elif args.verbose:
+        print(f"state: {status} — {metrics.get('events_trailing_window')} events/"
+              f"{metrics.get('trailing_days')}d, {metrics.get('days_since_last_event')}d since last, "
+              f"cluster {metrics.get('corr_cluster_20d')}, HY OAS {metrics.get('hy_oas')}, "
+              f"dollar {metrics.get('broad_dollar')}")
+        if errs:
+            print("fetch issues: " + "; ".join(errs))
+    # else: print nothing at all
+
+
+if __name__ == "__main__":
+    main()

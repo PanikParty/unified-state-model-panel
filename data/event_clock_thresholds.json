@@ -1,0 +1,24 @@
+{
+  "registered_at": "2026-12-09",
+  "registered_by": "hermes (Duncan)",
+  "note": "Thresholds fixed BEFORE the first automated run so they cannot be tuned after the fact. Changing any value requires an amendment entry in docs/event-clock.md with a date and a reason.",
+  "instrument_thresholds": {
+    "hy_oas_alert_at_or_above_pct": 4.00,
+    "corr_cluster_alert_below": 0.50,
+    "corr_cluster_stress_at_or_above": 0.65,
+    "swap_lines_alert_at_or_above_usd_bn": 1.0,
+    "broad_dollar_alert_at_or_above": 126.0,
+    "breakeven_alert_at_or_above_pct": 2.25
+  },
+  "event_clock_thresholds": {
+    "trailing_days": 14,
+    "independent_negative_events_alert_at_or_above": 3,
+    "pause_alert_after_days_without_new_event_class": 14
+  },
+  "manual_instruments": {
+    "coreweave_cds_alert_at_or_above_bp": 1400,
+    "oracle_cds_invalidation_below_bp": 250,
+    "note": "CDS levels are manual inputs from the paid K-screen pull; the clock reports them only when present in data/manual_instruments.json"
+  },
+  "silence_rule": "Print nothing unless an ALERT fires. A run with zero alerts is recorded in the heartbeat and run log, not posted."
+}

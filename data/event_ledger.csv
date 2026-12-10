@@ -1,0 +1,14 @@
+date,class,valence,headline,primary_url,dedupe_key,independent,added_by
+2026-07-15,Capital,negative,"Oracle downgraded to BBB- (one notch above junk; junk-watch begins)","https://www.spglobal.com/ratings",oracle-bbb-minus-2026-07-15,true,hermes
+2026-08-20,Capital,negative,"Anthropic-Nscale $45B / 460MW Monarch deal reported","https://www.bloomberg.com/news",nscale-anthropic-45b-2026-08-20,true,hermes
+2026-09-10,Demand,negative,"Vibe-coding funding peak: Anything $100M, Rocket $15M (same month)","https://techcrunch.com/2025/09/29/vibe-coding-startup-anything-nabs-a-100m-valuation-after-hitting-2m-arr-in-its-first-two-weeks/",vibecoding-funding-peak-2026-09-10,true,hermes
+2026-10-06,Resource,negative,"NASDAQ 100 and NVDA close at cycle peak (31,224 / $239.24)","https://query1.finance.yahoo.com/v8/finance/chart/^NDX",equity-top-2026-10-06,true,hermes
+2026-11-18,Capital,negative,"Anthropic IPO priced $83 / $1.5T, below the ~$2T ask","https://fortune.com/2026/11/18/anthropic-prices-ipo-83-per-share-1-5-trillion/",anthropic-ipo-price-2026-11-18,true,hermes
+2026-11-19,Administrative,negative,"BIS rule effective: licenses required for overseas DCs serving China/Macau firms","https://www.bis.gov",bis-dc-rule-2026-11-19,true,hermes
+2026-11-24,Capital,negative,"Anthropic trades below IPO price ($1.09T); Oracle CDS 360bp","https://www.reuters.com/business/anthropic-breaks-below-83-ipo-price-debut-rally-unravels-2026-11-24/",anthropic-below-ipo-2026-11-24,true,hermes
+2026-11-25,Administrative,negative,"CME margin hike (gold 6%, silver 9%); CoreWeave CDS record 1,314bp","https://www.cmegroup.com",cme-margin-coreweave-record-2026-11-25,true,hermes
+2026-11-28,Demand,negative,"Rocket (Rocket.new / DhiWise) announces shutdown after round collapses","https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",rocket-shutdown-2026-11-28,true,hermes
+2026-12-01,Capital,negative,"CoreWeave $4.3B chip-collateralised loan; OpenAI $20B round stuck at $1.25T","https://www.cnbc.com",coreweave-chip-loan-2026-12-01,true,hermes
+2026-12-04,Capital,negative,"Nscale postpones NYSE IPO to 2027 ($16-19B indicated vs $30B ask)","https://www.bloomberg.com/news",nscale-ipo-delay-2026-12-04,true,hermes
+2026-12-06,Demand,negative,"Anything shuts down its app builder; users migrate to Replit","https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",anything-shutdown-2026-12-06,true,hermes
+2026-12-09,Capital,negative,"Nscale halts Monarch construction pending financing; axes $1.65B Anyscale deal","https://wvmetronews.com/2026/12/09/nscale-temporarily-pausing-construction-at-sprawling-monarch-compute-campus-as-company-seeks-to-finalize-financing-for-data-centers/",nscale-construction-halt-2026-12-09,true,hermes
