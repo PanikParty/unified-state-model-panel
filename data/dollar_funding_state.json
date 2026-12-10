@@ -1,0 +1,13 @@
+{
+  "flags": {
+    "CP_BILL": "INVERTED",
+    "DTWEXBGS": "WATCH",
+    "EM_CORP_OAS": "calm",
+    "EM_HY_OAS": "calm",
+    "SOFR_IORB": "calm",
+    "SWPT": "calm",
+    "USDJPY": "STRESS",
+    "US_HY_OAS": "calm"
+  },
+  "last_run_utc": "2026-12-10T01:55:09Z"
+}
