@@ -150,3 +150,58 @@ silent · forced new condition fires once · repeat silent · resolution prints
 why `events_in_window` reads 0 and `days_since_event` reads 64). They are left in
 place rather than rewritten — a clean-looking log that omits its own test runs is
 worse than a messy one.
+
+---
+
+## Amendment A3 — 2026-12-11: turn detection
+
+The clock could see **levels** and **event pace**, but not **turns**. Demonstrated
+failure: HY OAS peaked 11/25 and fell for ten sessions — the "widening has
+stopped" signature — and the clock said nothing, because its registered line is
+≥4.00 and the value was 3.65. The single most important transition in the cycle
+was invisible to the instrument built to watch it.
+
+### What was added
+
+For each stress series, a **peak-state** test over a 60-session window:
+
+- **`turn:<series>_stopped`** — no new 60-session high for ≥10 sessions **and**
+  at least the registered pullback below that peak.
+- **`turn:<series>_resumed`** — a new 60-session high on the latest observation.
+- **`turn:cluster_down`** / **`turn:cluster_up`** — same test on the 20-day
+  average pairwise correlation (down = end-phase differentiation, up = re-coupling
+  and a possible second liquidation leg).
+- **`turn:<metal>_new_low`** — gold or silver printing a new 90-session low.
+  This is the falsifier for the bounce/T9 thesis.
+
+Registered pullbacks (`data/event_clock_thresholds.json → turn_detection`):
+HY OAS 0.10pp · broad dollar 0.75 index points · breakeven 0.05pp ·
+cluster 0.05 · metals lookback 90 sessions.
+
+### The lag is structural, and is stated rather than hidden
+
+A plateau cannot be observed until sessions have passed without a new high. With
+`min_sessions_since_peak = 10`, a turn is reported roughly **two weeks after it
+occurs**. There is no construction of this test that reports a turn on the day it
+happens, because "the top" is defined by the absence of subsequent highs. Any
+instrument claiming real-time turn detection is selling the same thing the video
+channels sell.
+
+### First live readings (2026-12-11)
+
+| Series | Peak | Since peak | Pullback | State |
+|---|---|---|---|---|
+| HY OAS | 3.770 (11/25) | 10 sessions | −0.12 | **STOPPED** |
+| 10y breakeven | 2.380 (09/15) | 59 sessions | −0.25 | **STOPPED** |
+| Broad dollar | 124.615 (12/03) | 1 session | −0.026 | still rising |
+| Cluster 20d | 0.696 (12/01) | 7 sessions | −0.166 | **BREAKING DOWN** |
+| Gold 90s low | 3,515.40 (11/20) | — | last 3,747.70 | no new low |
+| Silver 90s low | 40.05 (11/25) | — | last 44.06 | no new low |
+
+### Bug found while testing A3
+
+`cluster_series()` raised `KeyError: '2026-07-24'` — the window began at the first
+price date, but the return series starts one session later, so the first date has
+no return. Fixed by starting the loop at `n+1`. It surfaced as
+`INSTRUMENT BLIND: cluster turn`, not as a wrong number — which is A1 doing its
+job.
