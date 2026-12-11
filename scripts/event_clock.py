@@ -101,6 +101,13 @@ def main():
     it, et = T["instrument_thresholds"], T["event_clock_thresholds"]
     alerts, metrics, errs, blind = [], {}, [], []
 
+    def fire(aid, text):
+        """Register a firing condition by ID. IDs are what make state-diffing
+        possible: the same condition firing on consecutive ticks is ONE event,
+        not one per tick."""
+        if not any(a["id"] == aid for a in alerts):
+            alerts.append({"id": aid, "text": text})
+
     # --- liveness: did the previous run happen when it should have? -------------
     prev_ts, missed = None, None
     if os.path.exists(HEARTBEAT):
@@ -109,7 +116,7 @@ def main():
             age_h = (now - datetime.datetime.fromisoformat(prev_ts)).total_seconds() / 3600
             if age_h > CADENCE_HOURS * 1.5:
                 missed = age_h
-                alerts.append(f"MISSED-RUN: previous run was {age_h:.1f}h ago (cadence {CADENCE_HOURS:.0f}h) "
+                fire("missed-run", f"MISSED-RUN: previous run was {age_h:.1f}h ago (cadence {CADENCE_HOURS:.0f}h) "
                               f"— the clock was not watching during that gap")
         except Exception as e:
             errs.append(f"heartbeat unreadable: {e}")
@@ -122,7 +129,7 @@ def main():
             metrics[key] = v
             fired = (v >= thr) if cmp_op == ">=" else (v < thr)
             if fired:
-                alerts.append(f"THRESHOLD {label}: {key} = {v:.4g} ({cmp_op} {thr}) as of {vals[-1][0]}")
+                fire(f"threshold:{key}", f"THRESHOLD {label}: {key} = {v:.4g} ({cmp_op} {thr}) as of {vals[-1][0]}")
         except Exception as e:
             errs.append(f"{series}: {e}")
             blind.append(label)
@@ -136,7 +143,7 @@ def main():
         c = corr_cluster()
         metrics["corr_cluster_20d"] = round(c, 4)
         if c < it["corr_cluster_alert_below"]:
-            alerts.append(f"THRESHOLD cluster-decay: 20d avg pairwise corr = {c:.3f} < "
+            fire("threshold:cluster_decay", f"THRESHOLD cluster-decay: 20d avg pairwise corr = {c:.3f} < "
                           f"{it['corr_cluster_alert_below']} (G7/D8 end-phase line)")
     except Exception as e:
         errs.append(f"corr_cluster: {e}")
@@ -161,10 +168,10 @@ def main():
         metrics["days_since_last_event"] = (today - last_date).days
         metrics["last_event"] = f"{last_date} {last_ev['headline'][:70]}"
     if len(in_window) >= et["independent_negative_events_alert_at_or_above"]:
-        alerts.append(f"THRESHOLD event-clustering: {len(in_window)} independent negative events in "
+        fire("threshold:event_clustering", f"THRESHOLD event-clustering: {len(in_window)} independent negative events in "
                       f"{et['trailing_days']}d (>= {et['independent_negative_events_alert_at_or_above']})")
     if dated and (today - dated[-1][0]).days >= et["pause_alert_after_days_without_new_event_class"]:
-        alerts.append(f"PAUSE: {metrics['days_since_last_event']}d with no new event class "
+        fire("pause", f"PAUSE: {metrics['days_since_last_event']}d with no new event class "
                       f"(>= {et['pause_alert_after_days_without_new_event_class']}) — the compression is broken")
 
     # --- manual instruments (paid pulls) ---------------------------------------
@@ -175,25 +182,62 @@ def main():
             if mc is not None:
                 metrics["coreweave_cds_bp"] = mc
                 if mc >= T["manual_instruments"]["coreweave_cds_alert_at_or_above_bp"]:
-                    alerts.append(f"THRESHOLD CoreWeave CDS {mc}bp >= "
+                    fire("threshold:coreweave_cds", f"THRESHOLD CoreWeave CDS {mc}bp >= "
                                   f"{T['manual_instruments']['coreweave_cds_alert_at_or_above_bp']}bp")
             o = m.get("oracle_cds_bp")
             if o is not None:
                 metrics["oracle_cds_bp"] = o
                 if o < T["manual_instruments"]["oracle_cds_invalidation_below_bp"]:
-                    alerts.append(f"INVALIDATION Oracle CDS {o}bp < "
+                    fire("invalidation:oracle_cds", f"INVALIDATION Oracle CDS {o}bp < "
                                   f"{T['manual_instruments']['oracle_cds_invalidation_below_bp']}bp — short thesis exit rule")
         except Exception as e:
             errs.append(f"manual_instruments: {e}")
 
     if blind:
-        alerts.insert(0, "INSTRUMENT BLIND: " + ", ".join(blind) +
-                      " — registered threshold(s) NOT evaluated this tick")
+        for b in blind:
+            fire(f"blind:{b}", f"INSTRUMENT BLIND: {b} — registered threshold NOT evaluated this tick")
+
+    # --- state diff: a persisting condition must not re-alert ----------------
+    PREFIX = {"THRESHOLD event-clustering": "threshold:event_clustering",
+              "THRESHOLD cluster-decay": "threshold:cluster_decay",
+              "THRESHOLD CoreWeave CDS": "threshold:coreweave_cds",
+              "THRESHOLD swap lines": "threshold:swap_lines_bn",
+              "THRESHOLD HY OAS": "threshold:hy_oas",
+              "THRESHOLD broad dollar": "threshold:broad_dollar",
+              "THRESHOLD 10y breakeven": "threshold:breakeven",
+              "INVALIDATION Oracle CDS": "invalidation:oracle_cds",
+              "INSTRUMENT BLIND": "blind", "PAUSE": "pause", "MISSED-RUN": "missed-run"}
+
+    def ids_of(hb):
+        if hb.get("alert_ids"):
+            return set(hb["alert_ids"])
+        out = set()
+        for t in hb.get("alerts", []) or []:
+            for pre, aid in PREFIX.items():
+                if t.startswith(pre):
+                    out.add(aid)
+        return out
+
+    prev_ids, prev_hb = set(), {}
+    if os.path.exists(HEARTBEAT):
+        try:
+            prev_hb = json.load(open(HEARTBEAT))
+            prev_ids = ids_of(prev_hb)
+        except Exception:
+            prev_ids = set()
+
+    cur_ids = {a["id"] for a in alerts}
+    new_ids = cur_ids - prev_ids
+    cleared_ids = prev_ids - cur_ids
+    new_alerts = [a for a in alerts if a["id"] in new_ids]
 
     # --- persist ---------------------------------------------------------------
-    status = "ALERT" if alerts else "QUIET"
+    status = "ALERT" if new_alerts else ("HELD" if alerts else "QUIET")
     json.dump({"last_run": now.isoformat(timespec="seconds"), "status": status,
-               "alerts": alerts, "metrics": metrics, "errors": errs, "blind": blind},
+               "alerts": [a["text"] for a in alerts], "alert_ids": sorted(cur_ids),
+               "new_this_tick": [a["id"] for a in new_alerts],
+               "cleared_this_tick": sorted(cleared_ids),
+               "metrics": metrics, "errors": errs, "blind": blind},
               open(HEARTBEAT, "w"), indent=2)
     new = not os.path.exists(RUNLOG)
     with open(RUNLOG, "a", newline="") as f:
@@ -201,13 +245,19 @@ def main():
         if new:
             w.writerow(["run_at", "status", "alerts", "events_in_window", "days_since_event",
                         "corr_cluster", "hy_oas", "errors"])
-        w.writerow([now.isoformat(timespec="seconds"), status, len(alerts),
+        w.writerow([now.isoformat(timespec="seconds"), status, len(new_alerts),
                     metrics.get("events_trailing_window", ""), metrics.get("days_since_last_event", ""),
                     metrics.get("corr_cluster_20d", ""), metrics.get("hy_oas", ""), len(errs)])
 
     # --- output: silence unless something fired --------------------------------
-    if alerts:
-        print("\n".join(alerts))
+    lines = []
+    if new_alerts:
+        lines.append("\n".join(a["text"] for a in new_alerts))
+    if cleared_ids:
+        lines.append("CLEARED: " + ", ".join(sorted(cleared_ids)) +
+                     " — condition resolved since the last tick")
+    if lines:
+        print("\n".join(lines))
         if errs:
             print("fetch issues: " + "; ".join(errs))
     elif args.verbose:

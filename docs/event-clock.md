@@ -108,3 +108,45 @@ defects, both fixed:
 
 **Rule established:** a monitor may be silent only when it actually looked. Not
 looking is a reportable event, not an absence of one.
+
+---
+
+## Amendment A2 — 2026-12-09 (alert fatigue; found by Thufir, confirmed by the run log)
+
+The job fired **on every scheduled tick while a condition stayed true**, rather
+than once per crossing. Run log:
+
+```
+2026-12-09T20:30:03 ALERT 1 6 events   <- fires
+2026-12-10T08:30:03 ALERT 1 5 events   <- fires again, condition unchanged
+2026-12-10T20:30:03 ALERT 1 5 events   <- fires again
+```
+
+Three posts, one condition. That is the exact failure mode that trains a reader
+to ignore the monitor.
+
+**Cause:** the check was `count >= 3` evaluated fresh each tick, and the alert
+text embedded the count — so a rolling 14-day window ageing from 6 events to 5
+also *looked* like a new message.
+
+**Fix:** every condition now has a stable **ID** (`threshold:event_clustering`,
+`pause`, `blind:<instrument>`, …). Each tick diffs the current ID set against the
+previous heartbeat and speaks only on transition:
+
+- **new** condition → printed once
+- **persisting** condition → recorded in the heartbeat, not printed
+- **cleared** condition → printed once as `CLEARED: <id>`
+
+The count moving 6 → 5 is now correctly a *value* change on an already-firing
+condition, not a new event. State lives in `alert_ids` / `new_this_tick` /
+`cleared_this_tick` in the heartbeat.
+
+**Verified across six consecutive runs:** migration tick silent · same condition
+silent · forced new condition fires once · repeat silent · resolution prints
+`CLEARED` once · silence resumes.
+
+**Separate note on the run log:** rows before `2026-12-09T20:30` are manual tests
+(including two with a truncated ledger used to exercise the pause path, which is
+why `events_in_window` reads 0 and `days_since_event` reads 64). They are left in
+place rather than rewritten — a clean-looking log that omits its own test runs is
+worse than a messy one.
