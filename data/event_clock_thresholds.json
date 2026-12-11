@@ -3,8 +3,8 @@
   "registered_by": "hermes (Duncan)",
   "note": "Thresholds fixed BEFORE the first automated run so they cannot be tuned after the fact. Changing any value requires an amendment entry in docs/event-clock.md with a date and a reason.",
   "instrument_thresholds": {
-    "hy_oas_alert_at_or_above_pct": 4.00,
-    "corr_cluster_alert_below": 0.50,
+    "hy_oas_alert_at_or_above_pct": 4.0,
+    "corr_cluster_alert_below": 0.5,
     "corr_cluster_stress_at_or_above": 0.65,
     "swap_lines_alert_at_or_above_usd_bn": 1.0,
     "broad_dollar_alert_at_or_above": 126.0,
@@ -20,5 +20,32 @@
     "oracle_cds_invalidation_below_bp": 250,
     "note": "CDS levels are manual inputs from the paid K-screen pull; the clock reports them only when present in data/manual_instruments.json"
   },
-  "silence_rule": "Print nothing unless an ALERT fires. A run with zero alerts is recorded in the heartbeat and run log, not posted."
+  "silence_rule": "Print nothing unless an ALERT fires. A run with zero alerts is recorded in the heartbeat and run log, not posted.",
+  "turn_detection": {
+    "registered_at": "2026-12-11",
+    "window_sessions": 60,
+    "min_sessions_since_peak": 10,
+    "lag_note": "A plateau cannot be seen until N sessions have passed without a new high. With N=10 the detector reports a turn roughly two weeks after it happens. That lag is structural and is stated rather than hidden.",
+    "series": {
+      "hy_oas": {
+        "pullback_min": 0.1,
+        "unit": "percentage_points"
+      },
+      "broad_dollar": {
+        "pullback_min": 0.75,
+        "unit": "index_points"
+      },
+      "breakeven": {
+        "pullback_min": 0.05,
+        "unit": "percentage_points"
+      }
+    },
+    "cluster": {
+      "window_sessions": 20,
+      "min_sessions_since_peak": 5,
+      "pullback_min": 0.05,
+      "note": "down-turn = correlation breaking down (end-phase); up-turn = re-spiking (second liquidation leg)"
+    },
+    "metals_new_low_lookback_sessions": 90
+  }
 }

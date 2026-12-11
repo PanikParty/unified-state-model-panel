@@ -70,6 +70,22 @@ def yahoo(sym, days=140, attempts=3):
             for t, c in zip(q["timestamp"], q["indicators"]["quote"][0]["close"]) if c}
 
 
+def cluster_series(n=20):
+    """Per-date 20-session average pairwise correlation, so turns can be tracked."""
+    import itertools
+    syms = {"gold": "GC=F", "silver": "SI=F", "btc": "BTC-USD", "nasdaq": "^IXIC"}
+    S = {k: yahoo(v) for k, v in syms.items()}
+    ds = sorted(set.intersection(*[set(x) for x in S.values()]))
+    R = {k: {ds[i]: S[k][ds[i]] / S[k][ds[i - 1]] - 1 for i in range(1, len(ds))} for k in S}
+    out = {}
+    for i in range(n + 1, len(ds) + 1):   # start at n+1: returns exist only from ds[1]
+        win = ds[i - n:i]
+        out[ds[i - 1]] = statistics.fmean(
+            statistics.correlation([R[a][k] for k in win], [R[b][k] for k in win])
+            for a, b in itertools.combinations(list(S), 2))
+    return out
+
+
 def corr_cluster(n=20):
     """20-session average pairwise correlation across gold/silver/BTC/NASDAQ."""
     import itertools
@@ -122,9 +138,12 @@ def main():
             errs.append(f"heartbeat unreadable: {e}")
 
     # --- instrument thresholds --------------------------------------------------
+    fred_hist = {}
+
     def check_fred(series, key, cmp_op, thr, label):
         try:
-            vals = fred(series)
+            vals = fred(series, n=90)
+            fred_hist[key] = vals
             v = vals[-1][1]
             metrics[key] = v
             fired = (v >= thr) if cmp_op == ">=" else (v < thr)
@@ -148,6 +167,76 @@ def main():
     except Exception as e:
         errs.append(f"corr_cluster: {e}")
         blind.append("correlation cluster")
+
+    # --- turn detection: is the series still making new highs, or has it rolled? ---
+    TD = T.get("turn_detection", {})
+    if TD:
+        W = TD["window_sessions"]
+        M = TD["min_sessions_since_peak"]
+
+        def peak_state(vals, w, min_since, pullback_min, rising_is_stress=True):
+            win = vals[-w:]
+            vals_only = [v for _, v in win]
+            peak = max(vals_only)
+            peak_i = vals_only.index(peak)
+            since = len(win) - 1 - peak_i
+            cur = vals_only[-1]
+            pull = peak - cur
+            stopped = (since >= min_since) and (pull >= pullback_min)
+            resumed = (peak_i == len(win) - 1)
+            return {"cur": cur, "peak": peak, "peak_date": win[peak_i][0], "since": since,
+                    "pullback": round(pull, 4), "stopped": stopped, "resumed": resumed, "date": win[-1][0]}
+
+        for key, cfg in TD["series"].items():
+            if key not in fred_hist:
+                continue
+            st = peak_state(fred_hist[key], W, M, cfg["pullback_min"])
+            metrics[f"{key}_turn"] = {"since_peak": st["since"], "pullback": st["pullback"],
+                                      "peak_date": st["peak_date"], "stopped": st["stopped"]}
+            if st["stopped"]:
+                fire(f"turn:{key}_stopped",
+                     f"TURN {key}: no new {W}-session high for {st['since']} sessions, down "
+                     f"{st['pullback']:.3f} from the {st['peak']:.3f} peak of {st['peak_date']} "
+                     f"— the rise has stopped (lag ~{M} sessions by construction)")
+            if st["resumed"]:
+                fire(f"turn:{key}_resumed",
+                     f"TURN {key}: new {W}-session high {st['cur']:.3f} on {st['date']} — the move has resumed")
+
+        # correlation cluster turns (falling = end-phase, rising = second leg)
+        try:
+            cser = cluster_series(20)
+            cs = peak_state([(k, v) for k, v in sorted(cser.items())][-TD["cluster"]["window_sessions"] * 3:],
+                            TD["cluster"]["window_sessions"], TD["cluster"]["min_sessions_since_peak"],
+                            TD["cluster"]["pullback_min"])
+            metrics["cluster_turn"] = {"since_peak": cs["since"], "pullback": cs["pullback"],
+                                       "peak_date": cs["peak_date"]}
+            if cs["stopped"]:
+                fire("turn:cluster_down",
+                     f"TURN cluster: {cs['since']} sessions since a new 20d high, down {cs['pullback']:.3f} "
+                     f"from {cs['peak']:.3f} — correlation is breaking down (end-phase signature)")
+            if cs["resumed"]:
+                fire("turn:cluster_up",
+                     f"TURN cluster: new 20d high {cs['cur']:.3f} on {cs['date']} — re-coupling, second liquidation leg possible")
+        except Exception as e:
+            errs.append(f"cluster_turn: {e}")
+            blind.append("cluster turn")
+
+        # metals: a new 90-session low is the falsifier for the bounce thesis
+        look = TD["metals_new_low_lookback_sessions"]
+        for nm, sym in (("gold", "GC=F"), ("silver", "SI=F")):
+            try:
+                ser = yahoo(sym, days=200)
+                ks = sorted(ser)[-look:]
+                lo = min(ser[k] for k in ks)
+                lo_k = min(ks, key=lambda k: ser[k])
+                metrics[f"{nm}_90s_low"] = {"low": lo, "low_date": lo_k, "last": ser[ks[-1]]}
+                if lo_k == ks[-1]:
+                    fire(f"turn:{nm}_new_low",
+                         f"TURN {nm}: NEW {look}-session low {lo:.2f} on {lo_k} — the bounce thesis is falsified "
+                         f"for this leg")
+            except Exception as e:
+                errs.append(f"{nm}_low: {e}")
+                blind.append(f"{nm} 90s low")
 
     # --- event clock ------------------------------------------------------------
     led = load_ledger()
