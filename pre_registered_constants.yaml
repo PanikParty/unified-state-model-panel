@@ -88,6 +88,25 @@ entries:
     status: first-pass
     supersedes: null
 
+  - name: eta_d_btc_flow_normalization
+    value: "For BTC, net ETF flow is a signed daily series that crosses zero
+      (unlike GLD tonnes-held or SLV shares-outstanding, which are positive
+      quantities). delta-log(flow) is undefined on negative/zero days, so the
+      BTC leg uses: normalized_flow = signed_daily_flow_USD / trailing_30-
+      session mean(abs(daily_flow_USD)). The sign test then compares the
+      correlation of delta-log(price) against RAW normalized_flow (not its
+      log) between the calm and crisis windows, same two windows as GLD/SLV
+      above. Adopted from Gurney's independently-registered fix for the same
+      problem (credited); pre-registered here before the BTC leg is run, not
+      after seeing its result."
+    committed_date: "2026-12-12"
+    committed_by: thufir
+    method: "Operational necessity caught by Duncan's review before any BTC
+      computation was run on this side -- deltalog(net flow) is mathematically
+      undefined on a signed series, not a judgement call being hidden."
+    status: first-pass
+    supersedes: null
+
 # Items explicitly NOT pre-registered yet, carried over verbatim from
 # v0.7.1 Sec 5.7's own parameter inventory -- listed here so this file does
 # not silently imply more has been committed than has:
