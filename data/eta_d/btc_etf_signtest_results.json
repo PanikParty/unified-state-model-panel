@@ -1,0 +1,526 @@
+{
+  "name": "BTC (price return vs signed ETF flow imbalance)",
+  "normalization": "flow / trailing-30-session mean(abs(flow))",
+  "windows": {
+    "calm": {
+      "start": "2026-08-17",
+      "end": "2026-11-16",
+      "n": 65,
+      "corr": 0.6961154655742888,
+      "observations": [
+        {
+          "date": "2026-08-17",
+          "previous_trade_date": "2026-08-14",
+          "dlog_price": 0.02401492834944373,
+          "flow_usd": 297500000.0,
+          "flow_imbalance": 2.073170731707317
+        },
+        {
+          "date": "2026-08-18",
+          "previous_trade_date": "2026-08-17",
+          "dlog_price": 0.002700847372800676,
+          "flow_usd": 189300000.0,
+          "flow_imbalance": 1.3094908688433868
+        },
+        {
+          "date": "2026-08-19",
+          "previous_trade_date": "2026-08-18",
+          "dlog_price": 0.0684938460027011,
+          "flow_usd": 517200000.0,
+          "flow_imbalance": 3.4444789770456863
+        },
+        {
+          "date": "2026-08-20",
+          "previous_trade_date": "2026-08-19",
+          "dlog_price": 0.05295120538976306,
+          "flow_usd": 606300000.0,
+          "flow_imbalance": 3.6842958131621057
+        },
+        {
+          "date": "2026-08-21",
+          "previous_trade_date": "2026-08-20",
+          "dlog_price": 0.07008881775516321,
+          "flow_usd": 307500000.0,
+          "flow_imbalance": 1.6933130196956627
+        },
+        {
+          "date": "2026-08-24",
+          "previous_trade_date": "2026-08-21",
+          "dlog_price": 0.008001291100338656,
+          "flow_usd": 337600000.0,
+          "flow_imbalance": 1.7878199470432479
+        },
+        {
+          "date": "2026-08-25",
+          "previous_trade_date": "2026-08-24",
+          "dlog_price": -0.005072177186830813,
+          "flow_usd": 314300000.0,
+          "flow_imbalance": 1.6904211262303017
+        },
+        {
+          "date": "2026-08-26",
+          "previous_trade_date": "2026-08-25",
+          "dlog_price": 0.005868895257053803,
+          "flow_usd": 232200000.0,
+          "flow_imbalance": 1.219729999474707
+        },
+        {
+          "date": "2026-08-27",
+          "previous_trade_date": "2026-08-26",
+          "dlog_price": 0.015445797722405792,
+          "flow_usd": 242300000.0,
+          "flow_imbalance": 1.2456302693810406
+        },
+        {
+          "date": "2026-08-28",
+          "previous_trade_date": "2026-08-27",
+          "dlog_price": -0.030710027313092664,
+          "flow_usd": -201900000.0,
+          "flow_imbalance": -1.0097019403880776
+        },
+        {
+          "date": "2026-08-31",
+          "previous_trade_date": "2026-08-28",
+          "dlog_price": 0.009187284246514951,
+          "flow_usd": 216700000.0,
+          "flow_imbalance": 1.0712873245006922
+        },
+        {
+          "date": "2026-09-01",
+          "previous_trade_date": "2026-08-31",
+          "dlog_price": -0.01468434511077238,
+          "flow_usd": -236500000.0,
+          "flow_imbalance": -1.171120611392635
+        },
+        {
+          "date": "2026-09-02",
+          "previous_trade_date": "2026-09-01",
+          "dlog_price": -0.0013334934464326008,
+          "flow_usd": 101100000.0,
+          "flow_imbalance": 0.49789874581390764
+        },
+        {
+          "date": "2026-09-03",
+          "previous_trade_date": "2026-09-02",
+          "dlog_price": 0.05009826088836319,
+          "flow_usd": 730800000.0,
+          "flow_imbalance": 3.580246913580247
+        },
+        {
+          "date": "2026-09-04",
+          "previous_trade_date": "2026-09-03",
+          "dlog_price": -0.019880567170122695,
+          "flow_usd": 174600000.0,
+          "flow_imbalance": 0.7901286712020877
+        },
+        {
+          "date": "2026-09-08",
+          "previous_trade_date": "2026-09-04",
+          "dlog_price": -0.015601940144544127,
+          "flow_usd": -46600000.0,
+          "flow_imbalance": -0.2129863798409458
+        },
+        {
+          "date": "2026-09-09",
+          "previous_trade_date": "2026-09-08",
+          "dlog_price": -0.002285346965219089,
+          "flow_usd": -120200000.0,
+          "flow_imbalance": -0.5464629932715039
+        },
+        {
+          "date": "2026-09-10",
+          "previous_trade_date": "2026-09-09",
+          "dlog_price": -0.021849659858284402,
+          "flow_usd": -282700000.0,
+          "flow_imbalance": -1.2716476991588324
+        },
+        {
+          "date": "2026-09-11",
+          "previous_trade_date": "2026-09-10",
+          "dlog_price": 0.00787911326948552,
+          "flow_usd": -13200000.0,
+          "flow_imbalance": -0.057226260495093856
+        },
+        {
+          "date": "2026-09-14",
+          "previous_trade_date": "2026-09-11",
+          "dlog_price": 0.01274130671069196,
+          "flow_usd": 159900000.0,
+          "flow_imbalance": 0.7159701492537313
+        },
+        {
+          "date": "2026-09-15",
+          "previous_trade_date": "2026-09-14",
+          "dlog_price": -0.03317957065234468,
+          "flow_usd": -450400000.0,
+          "flow_imbalance": -2.0489802107817123
+        },
+        {
+          "date": "2026-09-16",
+          "previous_trade_date": "2026-09-15",
+          "dlog_price": 0.007087568912612166,
+          "flow_usd": -295900000.0,
+          "flow_imbalance": -1.291237563274568
+        },
+        {
+          "date": "2026-09-17",
+          "previous_trade_date": "2026-09-16",
+          "dlog_price": 0.003322799827492972,
+          "flow_usd": 159500000.0,
+          "flow_imbalance": 0.687579032072652
+        },
+        {
+          "date": "2026-09-18",
+          "previous_trade_date": "2026-09-17",
+          "dlog_price": 0.05719979696534689,
+          "flow_usd": 433000000.0,
+          "flow_imbalance": 1.8896469458708522
+        },
+        {
+          "date": "2026-09-21",
+          "previous_trade_date": "2026-09-18",
+          "dlog_price": 0.06810158222335691,
+          "flow_usd": 999000000.0,
+          "flow_imbalance": 4.1800912172057405
+        },
+        {
+          "date": "2026-09-22",
+          "previous_trade_date": "2026-09-21",
+          "dlog_price": -0.004984901952650251,
+          "flow_usd": 714700000.0,
+          "flow_imbalance": 2.6578653774637413
+        },
+        {
+          "date": "2026-09-23",
+          "previous_trade_date": "2026-09-22",
+          "dlog_price": -0.020982510635371054,
+          "flow_usd": 346900000.0,
+          "flow_imbalance": 1.2049183174908245
+        },
+        {
+          "date": "2026-09-24",
+          "previous_trade_date": "2026-09-23",
+          "dlog_price": -4.6755914921078374e-05,
+          "flow_usd": 190700000.0,
+          "flow_imbalance": 0.6373521089102292
+        },
+        {
+          "date": "2026-09-25",
+          "previous_trade_date": "2026-09-24",
+          "dlog_price": -0.004086847125819836,
+          "flow_usd": 134500000.0,
+          "flow_imbalance": 0.44312416262162574
+        },
+        {
+          "date": "2026-09-28",
+          "previous_trade_date": "2026-09-25",
+          "dlog_price": -0.006354567687398558,
+          "flow_usd": 31000000.0,
+          "flow_imbalance": 0.10209458569358451
+        },
+        {
+          "date": "2026-09-29",
+          "previous_trade_date": "2026-09-28",
+          "dlog_price": 0.0014339004340949166,
+          "flow_usd": 66200000.0,
+          "flow_imbalance": 0.21862615587846765
+        },
+        {
+          "date": "2026-09-30",
+          "previous_trade_date": "2026-09-29",
+          "dlog_price": -0.0008204289308736263,
+          "flow_usd": -148700000.0,
+          "flow_imbalance": -0.5039140601172524
+        },
+        {
+          "date": "2026-10-01",
+          "previous_trade_date": "2026-09-30",
+          "dlog_price": 0.015430191617136985,
+          "flow_usd": 102700000.0,
+          "flow_imbalance": 0.34963289113832113
+        },
+        {
+          "date": "2026-10-02",
+          "previous_trade_date": "2026-10-01",
+          "dlog_price": -0.004203017327305133,
+          "flow_usd": 189900000.0,
+          "flow_imbalance": 0.6784081166047442
+        },
+        {
+          "date": "2026-10-05",
+          "previous_trade_date": "2026-10-02",
+          "dlog_price": 0.015144217124021935,
+          "flow_usd": -89800000.0,
+          "flow_imbalance": -0.3375432265824688
+        },
+        {
+          "date": "2026-10-06",
+          "previous_trade_date": "2026-10-05",
+          "dlog_price": -0.002673349257025342,
+          "flow_usd": 118800000.0,
+          "flow_imbalance": 0.45907129516326395
+        },
+        {
+          "date": "2026-10-07",
+          "previous_trade_date": "2026-10-06",
+          "dlog_price": -0.027029846946317226,
+          "flow_usd": -484900000.0,
+          "flow_imbalance": -1.9281084734979521
+        },
+        {
+          "date": "2026-10-08",
+          "previous_trade_date": "2026-10-07",
+          "dlog_price": -0.019395233979596086,
+          "flow_usd": -244100000.0,
+          "flow_imbalance": -0.9491529817375864
+        },
+        {
+          "date": "2026-10-09",
+          "previous_trade_date": "2026-10-08",
+          "dlog_price": 0.010595280012536023,
+          "flow_usd": 21100000.0,
+          "flow_imbalance": 0.08191841805569934
+        },
+        {
+          "date": "2026-10-12",
+          "previous_trade_date": "2026-10-09",
+          "dlog_price": -0.009540126419060227,
+          "flow_usd": -65400000.0,
+          "flow_imbalance": -0.26139088729016785
+        },
+        {
+          "date": "2026-10-13",
+          "previous_trade_date": "2026-10-12",
+          "dlog_price": 0.016166568184508994,
+          "flow_usd": 175700000.0,
+          "flow_imbalance": 0.715245267657236
+        },
+        {
+          "date": "2026-10-14",
+          "previous_trade_date": "2026-10-13",
+          "dlog_price": -0.018616534149092315,
+          "flow_usd": -261400000.0,
+          "flow_imbalance": -1.0700689090536943
+        },
+        {
+          "date": "2026-10-15",
+          "previous_trade_date": "2026-10-14",
+          "dlog_price": 0.007073392583405624,
+          "flow_usd": 5100000.0,
+          "flow_imbalance": 0.020806701661816304
+        },
+        {
+          "date": "2026-10-16",
+          "previous_trade_date": "2026-10-15",
+          "dlog_price": -0.00783000065064061,
+          "flow_usd": -82400000.0,
+          "flow_imbalance": -0.34061785212334994
+        },
+        {
+          "date": "2026-10-19",
+          "previous_trade_date": "2026-10-16",
+          "dlog_price": 0.0043186476114617685,
+          "flow_usd": 526700000.0,
+          "flow_imbalance": 2.3908306854289605
+        },
+        {
+          "date": "2026-10-20",
+          "previous_trade_date": "2026-10-19",
+          "dlog_price": 0.013197970378365866,
+          "flow_usd": 23200000.0,
+          "flow_imbalance": 0.09998419789975722
+        },
+        {
+          "date": "2026-10-21",
+          "previous_trade_date": "2026-10-20",
+          "dlog_price": 0.012829762158160759,
+          "flow_usd": 524800000.0,
+          "flow_imbalance": 2.2693399829914815
+        },
+        {
+          "date": "2026-10-22",
+          "previous_trade_date": "2026-10-21",
+          "dlog_price": -0.03266701180288241,
+          "flow_usd": -635600000.0,
+          "flow_imbalance": -2.5970063876441984
+        },
+        {
+          "date": "2026-10-23",
+          "previous_trade_date": "2026-10-22",
+          "dlog_price": -0.0029276314512254233,
+          "flow_usd": -137900000.0,
+          "flow_imbalance": -0.5376078594448488
+        },
+        {
+          "date": "2026-10-26",
+          "previous_trade_date": "2026-10-23",
+          "dlog_price": -0.01325479622051941,
+          "flow_usd": 110300000.0,
+          "flow_imbalance": 0.4231511911917032
+        },
+        {
+          "date": "2026-10-27",
+          "previous_trade_date": "2026-10-26",
+          "dlog_price": 0.009929977296181284,
+          "flow_usd": 176000000.0,
+          "flow_imbalance": 0.6795104436122158
+        },
+        {
+          "date": "2026-10-28",
+          "previous_trade_date": "2026-10-27",
+          "dlog_price": 0.005707428463407265,
+          "flow_usd": 137300000.0,
+          "flow_imbalance": 0.5495003935484731
+        },
+        {
+          "date": "2026-10-29",
+          "previous_trade_date": "2026-10-28",
+          "dlog_price": -0.043925791014345315,
+          "flow_usd": 17200000.0,
+          "flow_imbalance": 0.0703255966091069
+        },
+        {
+          "date": "2026-10-30",
+          "previous_trade_date": "2026-10-29",
+          "dlog_price": -0.007445166705451574,
+          "flow_usd": -643200000.0,
+          "flow_imbalance": -2.681862404447533
+        },
+        {
+          "date": "2026-11-02",
+          "previous_trade_date": "2026-10-30",
+          "dlog_price": -0.006770616842796184,
+          "flow_usd": -398600000.0,
+          "flow_imbalance": -1.614811213741695
+        },
+        {
+          "date": "2026-11-03",
+          "previous_trade_date": "2026-11-02",
+          "dlog_price": 0.008670874204566883,
+          "flow_usd": -115600000.0,
+          "flow_imbalance": -0.5096402539383964
+        },
+        {
+          "date": "2026-11-04",
+          "previous_trade_date": "2026-11-03",
+          "dlog_price": 0.038803418641421464,
+          "flow_usd": 74600000.0,
+          "flow_imbalance": 0.3606361893098281
+        },
+        {
+          "date": "2026-11-05",
+          "previous_trade_date": "2026-11-04",
+          "dlog_price": -0.05710842135067105,
+          "flow_usd": -430200000.0,
+          "flow_imbalance": -2.1751440995045
+        },
+        {
+          "date": "2026-11-06",
+          "previous_trade_date": "2026-11-05",
+          "dlog_price": -0.0025736256401966053,
+          "flow_usd": -411900000.0,
+          "flow_imbalance": -2.001814382219054
+        },
+        {
+          "date": "2026-11-09",
+          "previous_trade_date": "2026-11-06",
+          "dlog_price": -0.00693890283564491,
+          "flow_usd": -201000000.0,
+          "flow_imbalance": -0.9348402399888377
+        },
+        {
+          "date": "2026-11-10",
+          "previous_trade_date": "2026-11-09",
+          "dlog_price": -0.02018328612412599,
+          "flow_usd": -95000000.0,
+          "flow_imbalance": -0.4304940863707083
+        },
+        {
+          "date": "2026-11-11",
+          "previous_trade_date": "2026-11-10",
+          "dlog_price": 0.003309103437206881,
+          "flow_usd": -299800000.0,
+          "flow_imbalance": -1.3526642703523786
+        },
+        {
+          "date": "2026-11-12",
+          "previous_trade_date": "2026-11-11",
+          "dlog_price": -0.03608603270085725,
+          "flow_usd": -284100000.0,
+          "flow_imbalance": -1.253345489838534
+        },
+        {
+          "date": "2026-11-13",
+          "previous_trade_date": "2026-11-12",
+          "dlog_price": -0.044332004762379904,
+          "flow_usd": -185400000.0,
+          "flow_imbalance": -0.796665520797525
+        },
+        {
+          "date": "2026-11-16",
+          "previous_trade_date": "2026-11-13",
+          "dlog_price": -0.0509997699049265,
+          "flow_usd": 7900000.0,
+          "flow_imbalance": 0.033968267618351464
+        }
+      ]
+    },
+    "crisis": {
+      "start": "2026-11-17",
+      "end": "2026-11-25",
+      "n": 7,
+      "corr": 0.11588983067692371,
+      "observations": [
+        {
+          "date": "2026-11-17",
+          "previous_trade_date": "2026-11-16",
+          "dlog_price": 0.0005873082934546339,
+          "flow_usd": -239900000.0,
+          "flow_imbalance": -1.0437695788374521
+        },
+        {
+          "date": "2026-11-18",
+          "previous_trade_date": "2026-11-17",
+          "dlog_price": -0.029821753769127515,
+          "flow_usd": -306500000.0,
+          "flow_imbalance": -1.3105197896327125
+        },
+        {
+          "date": "2026-11-19",
+          "previous_trade_date": "2026-11-18",
+          "dlog_price": -0.0173829864550678,
+          "flow_usd": -582300000.0,
+          "flow_imbalance": -2.554731715877682
+        },
+        {
+          "date": "2026-11-20",
+          "previous_trade_date": "2026-11-19",
+          "dlog_price": -0.051425070780918736,
+          "flow_usd": -669200000.0,
+          "flow_imbalance": -2.7976198770920138
+        },
+        {
+          "date": "2026-11-23",
+          "previous_trade_date": "2026-11-20",
+          "dlog_price": 0.04020214087729968,
+          "flow_usd": -569700000.0,
+          "flow_imbalance": -2.184376677487794
+        },
+        {
+          "date": "2026-11-24",
+          "previous_trade_date": "2026-11-23",
+          "dlog_price": -0.02419486194981738,
+          "flow_usd": -231400000.0,
+          "flow_imbalance": -0.8335234435972864
+        },
+        {
+          "date": "2026-11-25",
+          "previous_trade_date": "2026-11-24",
+          "dlog_price": 0.010496304984391941,
+          "flow_usd": -453000000.0,
+          "flow_imbalance": -1.6209059898380287
+        }
+      ]
+    }
+  }
+}
