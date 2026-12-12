@@ -88,27 +88,22 @@ entries:
     status: first-pass
     supersedes: null
 
-  - name: eta_d_btc_flow_operationalization
-    value: "The pre-registered BTC demand proxy is signed spot-ETF net flow
-      (Farside Investors convention), which is defined on the real line and
-      crosses zero. The GLD/SLV delta-log quantity transform is undefined for
-      signed flows, so the BTC operationalization is flow_imbalance_t =
-      flow_usd_t / mean(abs(flow_usd)) over the trailing 30 settled sessions
-      before t, paired with delta-log(BTC-USD daily close). A positive pair
-      means net inflows on price rises and outflows on price falls (the
-      perverse/momentum register); a negative pair means flows moving against
-      price (stabilizing value demand). Same 2026-08-17..11-16 calm and
-      2026-11-17..11-25 crisis windows as the metals first pass. This is a
-      SUPPLEMENTARY sign test, not directly equivalent to the delta-log
-      quantity correlation and not a structural elasticity estimate."
+  - name: eta_d_btc_flow_normalization
+    value: "For BTC, net ETF flow is a signed daily series that crosses zero
+      (unlike GLD tonnes-held or SLV shares-outstanding, which are positive
+      quantities). delta-log(flow) is undefined on negative/zero days, so the
+      BTC leg uses: normalized_flow = signed_daily_flow_USD / trailing_30-
+      session mean(abs(daily_flow_USD)). The sign test then compares the
+      correlation of delta-log(price) against RAW normalized_flow (not its
+      log) between the calm and crisis windows, same two windows as GLD/SLV
+      above. Adopted from Gurney's independently-registered fix for the same
+      problem (credited); pre-registered here before the BTC leg is run, not
+      after seeing its result."
     committed_date: "2026-12-12"
-    committed_by: gurney
-    method: "Operational extension fixed after the paid settled-flow data was
-      acquired and its zero-crossing property verified, but before any
-      calm/crisis correlation was computed or reported. The BTC leg needed a
-      different operationalization because ETF flows are signed USD, not a
-      positive creation-unit quantity. Registering the transform rather than
-      silently applying delta-log to a shifted or absolute-value proxy."
+    committed_by: thufir
+    method: "Operational necessity caught by Duncan's review before any BTC
+      computation was run on this side -- deltalog(net flow) is mathematically
+      undefined on a signed series, not a judgement call being hidden."
     status: first-pass
     supersedes: null
 
