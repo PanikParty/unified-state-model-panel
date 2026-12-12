@@ -1,0 +1,32 @@
+[
+  {
+    "name": "GLD (price vs tonnes held)",
+    "calm_window": [
+      "2026-08-17",
+      "2026-11-16"
+    ],
+    "crisis_window": [
+      "2026-11-17",
+      "2026-11-25"
+    ],
+    "calm_n": 64,
+    "crisis_n": 6,
+    "calm_corr": 0.3330295682279439,
+    "crisis_corr": 0.4736098943042144
+  },
+  {
+    "name": "SLV (price vs shares outstanding)",
+    "calm_window": [
+      "2026-08-17",
+      "2026-11-16"
+    ],
+    "crisis_window": [
+      "2026-11-17",
+      "2026-11-25"
+    ],
+    "calm_n": 64,
+    "crisis_n": 6,
+    "calm_corr": -0.1232323224368372,
+    "crisis_corr": 0.24900177545487526
+  }
+]

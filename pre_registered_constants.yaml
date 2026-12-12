@@ -41,6 +41,53 @@ entries:
     status: first-pass, flagged weak
     supersedes: null
 
+  - name: eta_d_calm_window
+    value: "2026-08-17 to 2026-11-16"
+    committed_date: "2026-12-09"
+    committed_by: thufir
+    method: "Baseline (non-crisis) regime window for the demand-elasticity
+      sign-flip test (roadmap item 1). Chosen as the 90 calendar days
+      immediately preceding the crisis window below, so both windows sit in
+      the same macro backdrop (same rate regime, no other registered
+      capital-event in between per event_calendar.yaml) and differ mainly in
+      the presence/absence of forced liquidation. NOT optimized by looking at
+      which window produces the cleanest sign flip -- fixed by calendar
+      adjacency alone, before any data in either window was pulled."
+    status: first-pass
+    supersedes: null
+
+  - name: eta_d_crisis_window
+    value: "2026-11-17 to 2026-11-25"
+    committed_date: "2026-12-09"
+    committed_by: thufir
+    method: "Crisis-regime window for the same test, bracketing the measured
+      Nov-20 liquidation low (episodes.json) with 2 trading days of lead-in
+      and 3 of lag-out, so the window captures the acute forced-selling phase
+      without extending into the subsequent bounce (which is a different
+      regime, not the one being tested here)."
+    status: first-pass
+    supersedes: null
+
+  - name: eta_d_method_statement
+    value: "Paired daily (delta-log price, delta-log demand-proxy quantity)
+      observations, demand proxy = GLD/SLV shares-outstanding (creation units)
+      for gold/silver and aggregate spot-ETF net flow (Farside Investors
+      convention) for BTC. Compute the sign and magnitude of the
+      price-quantity relationship SEPARATELY in the calm and crisis windows
+      above, then compare. This is a SIGN TEST of Sec 2.1/2.3's claim that
+      Lambda flips sign between regimes (demand rising vs falling as price
+      falls), NOT an estimate of a structural demand elasticity -- the crisis
+      window's price and quantity are jointly determined by the same forced-
+      selling event, so a single-window regression there would be close to
+      tautological. No claim of identified causal elasticity is being made;
+      the claim under test is strictly the sign comparison across regimes."
+    committed_date: "2026-12-09"
+    committed_by: thufir
+    method: "States the identification limit up front, before data collection,
+      per Alex's 2026-12-09 approval to begin this work."
+    status: first-pass
+    supersedes: null
+
 # Items explicitly NOT pre-registered yet, carried over verbatim from
 # v0.7.1 Sec 5.7's own parameter inventory -- listed here so this file does
 # not silently imply more has been committed than has:
