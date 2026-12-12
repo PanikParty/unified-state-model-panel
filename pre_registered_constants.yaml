@@ -107,6 +107,75 @@ entries:
     status: first-pass
     supersedes: null
 
+  - name: eta_d_btc_activity_decomposition_posthoc
+    value: "Post-hoc diagnostic only: BTC price-return tails, |delta-log|
+      >= 10%, >= 7%, >= 5%, versus signed-flow imbalance and log unique
+      addresses used (blockchain.info charts API). Report full-sample,
+      near-flat (<5%), and tail correlations plus partial correlations.
+      Corrected settled-session overlap: n=2 at 10% and n=5 at 5% in
+      2026-10-13..12-08, too small for parameter claims. A follow-up
+      correction aligns returns to the previous settled Farside session;
+      a missing ETF row is never treated as zero flow. Unique addresses
+      are network activity, not observed sellers, and do not measure
+      derivatives liquidations."
+    committed_date: "2026-12-12"
+    committed_by: gurney
+    method: "Registered AFTER the calm/crisis result and Duncan's critique
+      that settled daily ETF flow may be too coarse for forced-liquidation
+      days. Thresholds and decomposition were chosen post hoc; this must
+      not be reported as a pre-registered confirmation or used to revise
+      the original result after the fact. Free activity data has only 57
+      daily points (Oct 13-Dec 8), so the effective overlap is 40 days.
+      The first draft's calendar-day alignment and missing-weekend-as-zero
+      treatment were corrected before any result was committed; the
+      corrected tail has n=5 and remains descriptive only."
+    status: post-hoc diagnostic
+    supersedes: null
+
+  - name: eta_d_signed_quantity_response_posthoc
+    value: "Post-hoc diagnostic on the fixed calm and crisis windows.
+      Reproduce each validated observation set, then split sessions by
+      sign(delta-log price) and report mean signed quantity change in each
+      bucket plus mean[sign(delta-log price) * sign(delta quantity)].
+      Quantities: GLD tonnes held, SLV shares outstanding, BTC-ETF net flow
+      USD, and BTC on-chain transaction value BTC (unsigned activity, not
+      buyer demand). Units differ, so compare signs and within-asset
+      concentration, not magnitudes across assets."
+    committed_date: "2026-12-12"
+    committed_by: gurney
+    method: "Designed after Duncan suggested that the modest pooled
+      correlation could be concentrated in price-up or price-down
+      sessions. Registered before the corrected sign-bucket results were
+      computed. A sanity-check harness reproduces the published GLD/SLV
+      correlations and the main BTC result before any new statistic is
+      reported; it catches silent observation-set changes."
+    status: post-hoc diagnostic
+    supersedes: null
+
+  - name: eta_d_btc_alignment_sensitivity_posthoc
+    value: "Robustness diagnostic on the BTC ETF flow leg. Preserve the
+      original settled-session pairing (previous settled ETF session close
+      -> today, paired with flow today), then compare (a) previous calendar
+      day -> today with flow today and (b) today -> next settled ETF session
+      with flow today. Same trailing-30-session flow normalization and same
+      windows. Report all three correlations and n's. This test was
+      motivated by a real discrepancy (+0.116 versus +0.241) discovered
+      while reproducing the original sign-bucket decomposition; the lead/lag
+      alignment was registered before the alternative results were computed.
+      Corrected result: +0.331 for previous-calendar-day alignment and
+      -0.085 for next-session pairing. No alignment may be selected post
+      hoc because it supports a model claim."
+    committed_date: "2026-12-12"
+    committed_by: gurney
+    method: "A sanity-check harness caught that the original BTC crisis
+      correlation depends on return-date alignment. The check was built to
+      reproduce the committed GLD/SLV results, and the discrepancy surfaced
+      before this alternative was run. Registered after the original result,
+      therefore a robustness diagnostic rather than a new pre-registered
+      confirmation."
+    status: post-hoc diagnostic
+    supersedes: null
+
 # Items explicitly NOT pre-registered yet, carried over verbatim from
 # v0.7.1 Sec 5.7's own parameter inventory -- listed here so this file does
 # not silently imply more has been committed than has:

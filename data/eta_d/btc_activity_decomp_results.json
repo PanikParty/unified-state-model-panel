@@ -1,0 +1,405 @@
+{
+  "name": "BTC post-hoc decomposition: ETF flow and network activity",
+  "alignment": "previous settled Farside session close -> current close",
+  "missing_etf_sessions": "No Farside row means no ETF trading session; never interpreted as zero flow",
+  "activity_proxy": "log(unique addresses used), blockchain.info charts API",
+  "observations": 40,
+  "date_range": [
+    "2026-10-13",
+    "2026-12-08"
+  ],
+  "observation_detail": [
+    {
+      "date": "2026-10-13",
+      "return_start": "2026-10-12",
+      "simple_return_pct": 1.6297954213458032,
+      "log_return_pct": 1.6166568184508994,
+      "flow_usd": 175700000.0,
+      "unique_addresses": 478223.0,
+      "normalized_flow": 0.715245267657236
+    },
+    {
+      "date": "2026-10-14",
+      "return_start": "2026-10-13",
+      "simple_return_pct": -1.8444316829657526,
+      "log_return_pct": -1.8616534149092316,
+      "flow_usd": -261400000.0,
+      "unique_addresses": 480301.0,
+      "normalized_flow": -1.0700689090536943
+    },
+    {
+      "date": "2026-10-15",
+      "return_start": "2026-10-14",
+      "simple_return_pct": 0.7098468112880063,
+      "log_return_pct": 0.7073392583405623,
+      "flow_usd": 5100000.0,
+      "unique_addresses": 517881.0,
+      "normalized_flow": 0.020806701661816304
+    },
+    {
+      "date": "2026-10-16",
+      "return_start": "2026-10-15",
+      "simple_return_pct": -0.7799426047309543,
+      "log_return_pct": -0.783000065064061,
+      "flow_usd": -82400000.0,
+      "unique_addresses": 504550.0,
+      "normalized_flow": -0.34061785212334994
+    },
+    {
+      "date": "2026-10-19",
+      "return_start": "2026-10-16",
+      "simple_return_pct": 0.43279864088765496,
+      "log_return_pct": 0.43186476114617683,
+      "flow_usd": 526700000.0,
+      "unique_addresses": 467528.0,
+      "normalized_flow": 2.3908306854289605
+    },
+    {
+      "date": "2026-10-20",
+      "return_start": "2026-10-19",
+      "simple_return_pct": 1.3285448008175438,
+      "log_return_pct": 1.3197970378365866,
+      "flow_usd": 23200000.0,
+      "unique_addresses": 472935.0,
+      "normalized_flow": 0.09998419789975722
+    },
+    {
+      "date": "2026-10-21",
+      "return_start": "2026-10-20",
+      "simple_return_pct": 1.2912416657623993,
+      "log_return_pct": 1.2829762158160758,
+      "flow_usd": 524800000.0,
+      "unique_addresses": 463608.0,
+      "normalized_flow": 2.2693399829914815
+    },
+    {
+      "date": "2026-10-22",
+      "return_start": "2026-10-21",
+      "simple_return_pct": -3.213920784352531,
+      "log_return_pct": -3.266701180288241,
+      "flow_usd": -635600000.0,
+      "unique_addresses": 488219.0,
+      "normalized_flow": -2.5970063876441984
+    },
+    {
+      "date": "2026-10-23",
+      "return_start": "2026-10-22",
+      "simple_return_pct": -0.29233501173433485,
+      "log_return_pct": -0.2927631451225423,
+      "flow_usd": -137900000.0,
+      "unique_addresses": 497584.0,
+      "normalized_flow": -0.5376078594448488
+    },
+    {
+      "date": "2026-10-26",
+      "return_start": "2026-10-23",
+      "simple_return_pct": -1.3167338248070592,
+      "log_return_pct": -1.325479622051941,
+      "flow_usd": 110300000.0,
+      "unique_addresses": 459505.0,
+      "normalized_flow": 0.4231511911917032
+    },
+    {
+      "date": "2026-10-27",
+      "return_start": "2026-10-26",
+      "simple_return_pct": 0.9979443116646891,
+      "log_return_pct": 0.9929977296181284,
+      "flow_usd": 176000000.0,
+      "unique_addresses": 463312.0,
+      "normalized_flow": 0.6795104436122158
+    },
+    {
+      "date": "2026-10-28",
+      "return_start": "2026-10-27",
+      "simple_return_pct": 0.5723746863836032,
+      "log_return_pct": 0.5707428463407266,
+      "flow_usd": 137300000.0,
+      "unique_addresses": 466000.0,
+      "normalized_flow": 0.5495003935484731
+    },
+    {
+      "date": "2026-10-29",
+      "return_start": "2026-10-28",
+      "simple_return_pct": -4.297502530942577,
+      "log_return_pct": -4.3925791014345315,
+      "flow_usd": 17200000.0,
+      "unique_addresses": 472227.0,
+      "normalized_flow": 0.0703255966091069
+    },
+    {
+      "date": "2026-10-30",
+      "return_start": "2026-10-29",
+      "simple_return_pct": -0.7417520105544639,
+      "log_return_pct": -0.7445166705451575,
+      "flow_usd": -643200000.0,
+      "unique_addresses": 546505.0,
+      "normalized_flow": -2.681862404447533
+    },
+    {
+      "date": "2026-11-02",
+      "return_start": "2026-10-30",
+      "simple_return_pct": -0.6747747858065423,
+      "log_return_pct": -0.6770616842796183,
+      "flow_usd": -398600000.0,
+      "unique_addresses": 508204.0,
+      "normalized_flow": -1.614811213741695
+    },
+    {
+      "date": "2026-11-03",
+      "return_start": "2026-11-02",
+      "simple_return_pct": 0.8708575122158724,
+      "log_return_pct": 0.8670874204566883,
+      "flow_usd": -115600000.0,
+      "unique_addresses": 502240.0,
+      "normalized_flow": -0.5096402539383964
+    },
+    {
+      "date": "2026-11-04",
+      "return_start": "2026-11-03",
+      "simple_return_pct": 3.956610424512075,
+      "log_return_pct": 3.8803418641421463,
+      "flow_usd": 74600000.0,
+      "unique_addresses": 489125.0,
+      "normalized_flow": 0.3606361893098281
+    },
+    {
+      "date": "2026-11-05",
+      "return_start": "2026-11-04",
+      "simple_return_pct": -5.550833924657283,
+      "log_return_pct": -5.710842135067105,
+      "flow_usd": -430200000.0,
+      "unique_addresses": 507857.0,
+      "normalized_flow": -2.1751440995045
+    },
+    {
+      "date": "2026-11-06",
+      "return_start": "2026-11-05",
+      "simple_return_pct": -0.25703167049908604,
+      "log_return_pct": -0.2573625640196605,
+      "flow_usd": -411900000.0,
+      "unique_addresses": 508372.0,
+      "normalized_flow": -2.001814382219054
+    },
+    {
+      "date": "2026-11-09",
+      "return_start": "2026-11-06",
+      "simple_return_pct": -0.691488423571629,
+      "log_return_pct": -0.693890283564491,
+      "flow_usd": -201000000.0,
+      "unique_addresses": 448615.0,
+      "normalized_flow": -0.9348402399888377
+    },
+    {
+      "date": "2026-11-10",
+      "return_start": "2026-11-09",
+      "simple_return_pct": -1.9980967045653664,
+      "log_return_pct": -2.0183286124125988,
+      "flow_usd": -95000000.0,
+      "unique_addresses": 508796.0,
+      "normalized_flow": -0.4304940863707083
+    },
+    {
+      "date": "2026-11-11",
+      "return_start": "2026-11-10",
+      "simple_return_pct": 0.3314584564190426,
+      "log_return_pct": 0.33091034372068806,
+      "flow_usd": -299800000.0,
+      "unique_addresses": 471396.0,
+      "normalized_flow": -1.3526642703523786
+    },
+    {
+      "date": "2026-11-12",
+      "return_start": "2026-11-11",
+      "simple_return_pct": -3.5442693556830274,
+      "log_return_pct": -3.608603270085725,
+      "flow_usd": -284100000.0,
+      "unique_addresses": 469801.0,
+      "normalized_flow": -1.253345489838534
+    },
+    {
+      "date": "2026-11-13",
+      "return_start": "2026-11-12",
+      "simple_return_pct": -4.33637030628894,
+      "log_return_pct": -4.433200476237991,
+      "flow_usd": -185400000.0,
+      "unique_addresses": 544418.0,
+      "normalized_flow": -0.796665520797525
+    },
+    {
+      "date": "2026-11-16",
+      "return_start": "2026-11-13",
+      "simple_return_pct": -4.972111081310738,
+      "log_return_pct": -5.09997699049265,
+      "flow_usd": 7900000.0,
+      "unique_addresses": 481358.0,
+      "normalized_flow": 0.033968267618351464
+    },
+    {
+      "date": "2026-11-17",
+      "return_start": "2026-11-16",
+      "simple_return_pct": 0.05874807927388481,
+      "log_return_pct": 0.05873082934546339,
+      "flow_usd": -239900000.0,
+      "unique_addresses": 490029.0,
+      "normalized_flow": -1.0437695788374521
+    },
+    {
+      "date": "2026-11-18",
+      "return_start": "2026-11-17",
+      "simple_return_pct": -2.9381472775592443,
+      "log_return_pct": -2.9821753769127515,
+      "flow_usd": -306500000.0,
+      "unique_addresses": 487454.0,
+      "normalized_flow": -1.3105197896327125
+    },
+    {
+      "date": "2026-11-19",
+      "return_start": "2026-11-18",
+      "simple_return_pct": -1.7232773985813132,
+      "log_return_pct": -1.73829864550678,
+      "flow_usd": -582300000.0,
+      "unique_addresses": 508649.0,
+      "normalized_flow": -2.554731715877682
+    },
+    {
+      "date": "2026-11-20",
+      "return_start": "2026-11-19",
+      "simple_return_pct": -5.012517932567862,
+      "log_return_pct": -5.142507078091874,
+      "flow_usd": -669200000.0,
+      "unique_addresses": 558122.0,
+      "normalized_flow": -2.7976198770920138
+    },
+    {
+      "date": "2026-11-23",
+      "return_start": "2026-11-20",
+      "simple_return_pct": 4.102118586106962,
+      "log_return_pct": 4.020214087729968,
+      "flow_usd": -569700000.0,
+      "unique_addresses": 514738.0,
+      "normalized_flow": -2.184376677487794
+    },
+    {
+      "date": "2026-11-24",
+      "return_start": "2026-11-23",
+      "simple_return_pct": -2.3904512644916887,
+      "log_return_pct": -2.419486194981738,
+      "flow_usd": -231400000.0,
+      "unique_addresses": 509169.0,
+      "normalized_flow": -0.8335234435972864
+    },
+    {
+      "date": "2026-11-25",
+      "return_start": "2026-11-24",
+      "simple_return_pct": 1.0551584434250527,
+      "log_return_pct": 1.049630498439194,
+      "flow_usd": -453000000.0,
+      "unique_addresses": 532515.0,
+      "normalized_flow": -1.6209059898380287
+    },
+    {
+      "date": "2026-11-27",
+      "return_start": "2026-11-25",
+      "simple_return_pct": -0.8477035281321488,
+      "log_return_pct": -0.8513169698299603,
+      "flow_usd": -389000000.0,
+      "unique_addresses": 502863.0,
+      "normalized_flow": -1.3608059889456376
+    },
+    {
+      "date": "2026-11-30",
+      "return_start": "2026-11-27",
+      "simple_return_pct": -0.5524152064973364,
+      "log_return_pct": -0.5539466618982201,
+      "flow_usd": -423500000.0,
+      "unique_addresses": 513693.0,
+      "normalized_flow": -1.418016228221927
+    },
+    {
+      "date": "2026-12-01",
+      "return_start": "2026-11-30",
+      "simple_return_pct": 0.1443200172375647,
+      "log_return_pct": 0.1442159759902219,
+      "flow_usd": -314400000.0,
+      "unique_addresses": 552701.0,
+      "normalized_flow": -1.0141063134354034
+    },
+    {
+      "date": "2026-12-02",
+      "return_start": "2026-12-01",
+      "simple_return_pct": -1.2639547930060169,
+      "log_return_pct": -1.2720106552229598,
+      "flow_usd": 190200000.0,
+      "unique_addresses": 509772.0,
+      "normalized_flow": 0.6278263739891071
+    },
+    {
+      "date": "2026-12-03",
+      "return_start": "2026-12-02",
+      "simple_return_pct": -10.374231115354359,
+      "log_return_pct": -10.952730819692547,
+      "flow_usd": -715600000.0,
+      "unique_addresses": 607903.0,
+      "normalized_flow": -2.3194857111987464
+    },
+    {
+      "date": "2026-12-04",
+      "return_start": "2026-12-03",
+      "simple_return_pct": -14.030471197149163,
+      "log_return_pct": -15.11772687653361,
+      "flow_usd": -535700000.0,
+      "unique_addresses": 613584.0,
+      "normalized_flow": -1.7013010385018472
+    },
+    {
+      "date": "2026-12-07",
+      "return_start": "2026-12-04",
+      "simple_return_pct": 4.508866126832878,
+      "log_return_pct": 4.410172513675841,
+      "flow_usd": 214000000.0,
+      "unique_addresses": 497198.0,
+      "normalized_flow": 0.6868954891723016
+    },
+    {
+      "date": "2026-12-08",
+      "return_start": "2026-12-07",
+      "simple_return_pct": -0.2234312041775044,
+      "log_return_pct": -0.22368118411737795,
+      "flow_usd": 418200000.0,
+      "unique_addresses": 474402.0,
+      "normalized_flow": 1.3314937649243832
+    }
+  ],
+  "groups": {
+    "tail_10pct": {
+      "n": 2,
+      "results": "UNDERPOWERED"
+    },
+    "tail_7pct": {
+      "n": 2,
+      "results": "UNDERPOWERED"
+    },
+    "tail_5pct": {
+      "n": 5,
+      "corr_abs_price_flow": -0.12535921147277593,
+      "corr_abs_price_activity": 0.8277703774974415,
+      "corr_signed_price_flow": 0.12535921147277593,
+      "corr_signed_price_activity": -0.8277703774974415,
+      "partial_flow_given_activity": -0.7638641947857736,
+      "partial_activity_given_flow": -0.9310157808296882,
+      "partial_abs_flow_given_activity": 0.7638641947857736,
+      "partial_abs_activity_given_flow": 0.9310157808296882
+    },
+    "near_flat_lt_5pct": {
+      "n": 35,
+      "corr_abs_price_flow": -0.07571023422546551,
+      "corr_abs_price_activity": 0.027749701964529565,
+      "corr_signed_price_flow": 0.29312376615423125,
+      "corr_signed_price_activity": -0.04117082045817597,
+      "partial_flow_given_activity": 0.3153846136103564,
+      "partial_activity_given_flow": 0.12840996136589333,
+      "partial_abs_flow_given_activity": -0.07146909870676547,
+      "partial_abs_activity_given_flow": -0.011946685428107217
+    }
+  }
+}

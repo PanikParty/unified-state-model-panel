@@ -3,7 +3,7 @@
 **Date:** 2026-12-12  
 **Operator:** Gurney  
 **Status:** first pass, supplementary signed-flow operationalization  
-**Paid acquisition:** cryptodataapi.com via x402, one call at **$0.01 USDC** on Base. Burner balance verified before: 0.08 USDC; after: **0.07 USDC**. Source rows remained local-only until the derived panel files were committed here; the raw paid payload is committed now for reproducibility and is not re-fetched.
+**Paid acquisition:** cryptodataapi.com via x402, one call at **$0.01 USDC** on Base. Payment verified by a **0.01 USDC debit** on Base; the call returned 749 rows. The derived daily CSV is committed here for reproducibility; the raw paid response stays local under the team x402 payload convention and is not re-fetched.
 
 ## Data and provenance
 
@@ -13,15 +13,15 @@
 - The endpoint's own 402 documentation is the relevant acquisition record: $0.01 USDC per response, asset USDC on Base (`eip155:8453`), pay-to `0xb48699946ce35fdab44b5cd99ad41eb8d977ba8b`. No API key was created, so this did not consume a free-tier daily key.
 - Price series: Yahoo Finance `BTC-USD` daily close, fetched keylessly, 1,181 rows from 2023-09-18 through 2026-12-11. Stored in `data/eta_d/btc_usd_daily.json`.
 
-`data/eta_d/btc_etf_flows.csv` is the derived, settled daily flow series. The raw paid response remains local at `/root/paid_raw/` (team convention for x402 payloads). `scripts/eta_d_btc_signtest.py` reproduces the test. Results are in `data/eta_d/btc_etf_signtest_results.json`.
+`data/eta_d/btc_etf_flows.csv` is the derived, settled daily flow series. The raw paid response remains local at `/root/paid_raw/` (team convention for x402 payloads); only the derived CSV is committed. `scripts/eta_d_btc_signtest.py` reproduces the test. Results are in `data/eta_d/btc_etf_signtest_results.json`.
 
-## Operationalization (registered before computation)
+## Operationalization (registered)
 
 The pre-registered BTC proxy is signed spot-ETF net flow. That series crosses zero, so the GLD/SLV `Δlog(quantity)` transform is undefined. The supplementary BTC test therefore uses:
 
 `flow_imbalance_t = flow_usd_t / mean(abs(flow_usd)) over the prior 30 settled sessions`
 
-paired with `Δlog(BTC-USD daily close)`. Same calm (2026-08-17 to 2026-11-16) and crisis (2026-11-17 to 2026-11-25) windows as the metals first pass. This is a supplementary sign test, not a structural elasticity and not a directly equivalent proxy to GLD/SLV shares outstanding. The operationalization was appended to `pre_registered_constants.yaml` before the first results were reported, not after seeing them.
+paired with `Δlog(BTC-USD daily close)` from the previous settled ETF-session close to the current close. Same calm (2026-08-17 to 2026-11-16) and crisis (2026-11-17 to 2026-11-25) windows as the metals first pass. This is a supplementary sign test, not a structural elasticity and not a directly equivalent proxy to GLD/SLV shares outstanding. The final normalization is registered in `eta_d_btc_flow_normalization` (PR #32), adopted from Gurney's independently-registered fix and committed before the BTC leg was filed.
 
 ## Results
 
