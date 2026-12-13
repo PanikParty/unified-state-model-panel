@@ -1,0 +1,68 @@
+{
+  "method": "Fisher-z 95% CI + independent-window difference test",
+  "assets": [
+    {
+      "asset": "GLD",
+      "calm_n": 64,
+      "calm_r": 0.3330295682279439,
+      "crisis_n": 6,
+      "crisis_r": 0.4736098943042144,
+      "calm_ci95": [
+        0.09499689904977737,
+        0.5350395702202475
+      ],
+      "crisis_ci95": [
+        -0.5489462653549684,
+        0.9283480949840482
+      ],
+      "crisis_minus_calm_fisher_z": 0.16848200464879398,
+      "difference_se": 0.5913770167636583,
+      "difference_z": 0.28489778918163,
+      "difference_p_two_sided": 0.7757224498051004,
+      "calm_r_inside_crisis_ci": true,
+      "regime_difference_detected_at_0.05": false
+    },
+    {
+      "asset": "SLV",
+      "calm_n": 64,
+      "calm_r": -0.1232323224368372,
+      "crisis_n": 6,
+      "crisis_r": 0.24900177545487526,
+      "calm_ci95": [
+        -0.3581913969083561,
+        0.12640600636125074
+      ],
+      "crisis_ci95": [
+        -0.7050326392677687,
+        0.8822731250671394
+      ],
+      "crisis_minus_calm_fisher_z": 0.37821020126000293,
+      "difference_se": 0.5913770167636583,
+      "difference_z": 0.639541596205037,
+      "difference_p_two_sided": 0.5224706626467236,
+      "calm_r_inside_crisis_ci": true,
+      "regime_difference_detected_at_0.05": false
+    },
+    {
+      "asset": "BTC",
+      "calm_n": 65,
+      "calm_r": 0.6961154655742888,
+      "crisis_n": 7,
+      "crisis_r": 0.11588983067692371,
+      "calm_ci95": [
+        0.544695879896288,
+        0.8035810278709953
+      ],
+      "crisis_ci95": [
+        -0.6980920086424749,
+        0.7992003090644983
+      ],
+      "crisis_minus_calm_fisher_z": -0.7433111738150581,
+      "difference_se": 0.515876954571596,
+      "difference_z": -1.4408691204908197,
+      "difference_p_two_sided": 0.14962166139732627,
+      "calm_r_inside_crisis_ci": true,
+      "regime_difference_detected_at_0.05": false
+    }
+  ]
+}
