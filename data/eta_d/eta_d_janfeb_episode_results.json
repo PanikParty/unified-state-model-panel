@@ -1,0 +1,97 @@
+{
+  "name": "Second-episode robustness test (BIS Jan-Feb 2026 episode)",
+  "calm_window": [
+    "2025-10-16",
+    "2026-01-13"
+  ],
+  "episode_window": [
+    "2026-01-14",
+    "2026-02-28"
+  ],
+  "assets": [
+    {
+      "name": "GLD",
+      "calm_window": [
+        "2025-10-16",
+        "2026-01-13"
+      ],
+      "episode_window": [
+        "2026-01-14",
+        "2026-02-28"
+      ],
+      "calm_n": 60,
+      "episode_n": 30,
+      "calm_corr": 0.3234376029754088,
+      "episode_corr": 0.038613950682676076,
+      "calm_ci95": [
+        0.07573273935114809,
+        0.533543056001134
+      ],
+      "episode_ci95": [
+        -0.3261930801982078,
+        0.3934102784516459
+      ],
+      "episode_minus_calm_z": -1.2706163404161976,
+      "episode_minus_calm_p": 0.20386517087726816,
+      "calm_r_inside_episode_ci": true,
+      "episode_difference_detected_at_0.05": false,
+      "point_estimate_sign_flip": false
+    },
+    {
+      "name": "SLV",
+      "calm_window": [
+        "2025-10-16",
+        "2026-01-13"
+      ],
+      "episode_window": [
+        "2026-01-14",
+        "2026-02-28"
+      ],
+      "calm_n": 60,
+      "episode_n": 30,
+      "calm_corr": 0.15322515515558804,
+      "episode_corr": -0.42150661262801825,
+      "calm_ci95": [
+        -0.10477614087030025,
+        0.3919018757908512
+      ],
+      "episode_ci95": [
+        -0.6787097783752813,
+        -0.07220163073603403
+      ],
+      "episode_minus_calm_z": -2.585180481050722,
+      "episode_minus_calm_p": 0.009732803573774915,
+      "calm_r_inside_episode_ci": false,
+      "episode_difference_detected_at_0.05": true,
+      "point_estimate_sign_flip": true
+    },
+    {
+      "name": "BTC",
+      "calm_window": [
+        "2025-10-16",
+        "2026-01-13"
+      ],
+      "episode_window": [
+        "2026-01-14",
+        "2026-02-28"
+      ],
+      "calm_n": 61,
+      "episode_n": 31,
+      "calm_corr": 0.4240122369539547,
+      "episode_corr": 0.38846705972410417,
+      "calm_ci95": [
+        0.19277507054304688,
+        0.6106326310621305
+      ],
+      "episode_ci95": [
+        0.03957432440239134,
+        0.6529315072686459
+      ],
+      "episode_minus_calm_z": -0.18503421269148243,
+      "episode_minus_calm_p": 0.8532022010388863,
+      "calm_r_inside_episode_ci": true,
+      "episode_difference_detected_at_0.05": false,
+      "point_estimate_sign_flip": false
+    }
+  ]
+}

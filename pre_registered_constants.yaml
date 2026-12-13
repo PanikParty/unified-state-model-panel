@@ -176,6 +176,48 @@ entries:
     status: post-hoc diagnostic
     supersedes: null
 
+  - name: eta_d_inference_method_posthoc
+    value: "Report Fisher-z 95% confidence intervals for every window
+      correlation and a two-independent-window Fisher-z test for
+      crisis-minus-calm. The sign-flip claim is only descriptive unless
+      the regime difference is statistically distinguishable. At small
+      crisis n, Fisher-z intervals are asymptotic; they are a screen,
+      not an exact finite-sample test."
+    committed_date: "2026-12-12"
+    committed_by: gurney
+    method: "Corrective inference registered after Duncan's review of
+      PR #33. Applies to the already-reported GLD, SLV, and BTC windows;
+      does not alter the original correlations or select a new window."
+    status: first-pass
+    supersedes: null
+
+  - name: eta_d_janfeb_episode_second_test
+    value: "Second, independent episode test for roadmap item 1: the
+      Jan-Feb 2026 BIS-sourced liquidation episode already present in
+      episodes.json, using its full registered range 2026-01-14 to
+      2026-02-28 as the comparison window. Calm window: 2025-10-16 to
+      2026-01-13, the 90 calendar days immediately preceding the
+      episode. Demand proxies unchanged: GLD tonnes, SLV shares, BTC
+      signed-flow normalization. Report correlations, Fisher-z intervals,
+      and the calm-versus-episode difference test. This is a broad
+      episode-window robustness test, not the acute 2-day/3-day bracket
+      used in November and not an exact replication of that design.
+      Do not select a sub-window or an alternative anchor because it
+      produces a stronger result."
+    committed_date: "2026-12-12"
+    committed_by: gurney
+    method: "The protocol was written to the working tree before the
+      second-episode correlations were computed, but was committed with
+      the results rather than committed first; treat this as post-hoc
+      robustness relative to the original claim, not confirmatory
+      replication. The range comes verbatim from the independently sourced
+      BIS-backed episode in episodes.json, not from a trough date chosen
+      after inspecting the series. This wording replaces a draft anchor
+      before any second-episode result was computed; that draft anchor was
+      unsupported by the BIS article and is discarded."
+    status: post-hoc robustness (same-cycle protocol, not independently pre-registered)
+    supersedes: null
+
 # Items explicitly NOT pre-registered yet, carried over verbatim from
 # v0.7.1 Sec 5.7's own parameter inventory -- listed here so this file does
 # not silently imply more has been committed than has:

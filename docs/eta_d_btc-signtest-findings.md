@@ -1,8 +1,8 @@
 # BTC η_d sign test — paid settled-flow pull, first pass
 
-**Date:** 2026-12-12  
-**Operator:** Gurney  
-**Status:** first pass, supplementary signed-flow operationalization  
+**Date:** 2026-12-12
+**Operator:** Gurney
+**Status:** first pass, supplementary signed-flow operationalization; instrumented, not measured
 **Paid acquisition:** cryptodataapi.com via x402, one call at **$0.01 USDC** on Base. Payment verified by a **0.01 USDC debit** on Base; the call returned 749 rows. The derived daily CSV is committed here for reproducibility; the raw paid response stays local under the team x402 payload convention and is not re-fetched.
 
 ## Data and provenance
@@ -30,7 +30,7 @@ paired with `Δlog(BTC-USD daily close)` from the previous settled ETF-session c
 | Calm, Aug 17 – Nov 16 | 65 | **+0.696** | **+$2.85B** | 27/65 |
 | Crisis, Nov 17 – Nov 25 | 7 | **+0.116** | **−$3.05B** | **7/7** |
 
-**No sign flip.** Both correlations are positive; the crisis correlation is materially weaker. The raw crisis print is the cleaner observation: every one of the seven settled sessions had net outflows, including −$669.2M on Nov 20, −$582.3M on Nov 19, and −$569.7M on Nov 23. On a same-direction daily-flow reading, ETF holders were persistent sellers through the liquidation and the bounce session, not a value-buying bid.
+**No point-estimate sign flip.** Both correlations are positive; the crisis correlation is materially weaker. **No regime change detected:** the crisis Fisher-z 95% CI is [−0.698, +0.799] and contains both zero and the calm coefficient (+0.696); the calm-versus-crisis difference is z=−1.44, p=0.150. The raw crisis print is the cleaner observation: every one of the seven settled sessions had net outflows, including −$669.2M on Nov 20, −$582.3M on Nov 19, and −$569.7M on Nov 23. On a same-direction daily-flow reading, ETF holders were persistent sellers through the liquidation and the bounce session, not a value-buying bid.
 
 This is consistent with a constructive perimeter around the K0 distinction: gold has an external official-sector bid invisible to ETF proxies; BTC ETF demand is overwhelmingly private and flow-driven. But it does not prove the Λ sign mechanism, because the test is reduced form, the crisis window has only seven observations, and signed flow co-moves with price mechanically at intraday horizons.
 
