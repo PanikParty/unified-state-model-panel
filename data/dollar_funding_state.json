@@ -1,6 +1,6 @@
 {
   "flags": {
-    "CP_BILL": "calm",
+    "CP_BILL": "INVERTED",
     "DTWEXBGS": "WATCH",
     "EM_CORP_OAS": "calm",
     "EM_HY_OAS": "calm",
@@ -9,5 +9,5 @@
     "USDJPY": "STRESS",
     "US_HY_OAS": "calm"
   },
-  "last_run_utc": "2026-12-15T14:21:23Z"
+  "last_run_utc": "2026-12-16T02:23:19Z"
 }
