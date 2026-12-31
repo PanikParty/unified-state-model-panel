@@ -4,10 +4,10 @@
     "DTWEXBGS": "WATCH",
     "EM_CORP_OAS": "calm",
     "EM_HY_OAS": "calm",
-    "SOFR_IORB": "WATCH",
+    "SOFR_IORB": "calm",
     "SWPT": "calm",
     "USDJPY": "STRESS",
     "US_HY_OAS": "calm"
   },
-  "last_run_utc": "2026-12-31T06:37:16Z"
+  "last_run_utc": "2026-12-31T18:38:12Z"
 }
